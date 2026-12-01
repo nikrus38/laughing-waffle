@@ -16,6 +16,7 @@ import {
   UserCircleIcon,
   BriefcaseIcon,
   PlusCircleIcon,
+  LinkIcon,
 } from '@heroicons/react/24/outline';
 import ProfileMenu from '../shared/components/ProfileMenu';
 import { useStore } from '../shared/store/useStore';
@@ -35,6 +36,7 @@ const STUDENT_GROUPS = [
     hint: 'Личный кабинет',
     items: [
       { to: '/profile', label: 'Профиль и настройки', icon: UserCircleIcon, end: false },
+      { to: '/integrations', label: 'Интеграции', icon: LinkIcon, end: false },
       { to: '/wallet', label: 'Кошелёк FinCoin', icon: WalletIcon, end: false },
       { to: '/ethics', label: 'Этика ИИ', icon: ShieldCheckIcon, end: false },
     ],
@@ -71,6 +73,7 @@ const PARTNER_GROUPS = [
     hint: 'Личный кабинет',
     items: [
       { to: '/profile', label: 'Профиль и настройки', icon: UserCircleIcon, end: false },
+      { to: '/integrations', label: 'Интеграции', icon: LinkIcon, end: false },
       { to: '/ethics', label: 'Этика ИИ', icon: ShieldCheckIcon, end: false },
     ],
   },

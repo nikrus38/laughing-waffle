@@ -17,6 +17,7 @@ import {
   PlayCircleIcon,
   XMarkIcon,
   CheckIcon,
+  LinkIcon,
 } from '@heroicons/react/24/outline';
 import ProfileMenu from './ProfileMenu';
 import { useStore } from '../store/useStore';
@@ -37,6 +38,7 @@ const STUDENT_TABS: TabConfig[] = [
   { to: '/wallet', label: 'Кошелёк', icon: WalletIcon, accent: '#b07d0a', soft: '#fdf3dc', end: false },
   { to: '/ethics', label: 'Этика', icon: ShieldCheckIcon, accent: '#256569', soft: '#e4f0f0', end: false },
   { to: '/profile', label: 'Профиль', icon: UserCircleIcon, accent: '#275e9f', soft: '#e7eef8', end: false },
+  { to: '/integrations', label: 'Интеграции', icon: LinkIcon, accent: '#256569', soft: '#e4f0f0', end: false },
   { to: '/diagnostics', label: 'Диагностика', icon: ChartBarIcon, accent: '#0198af', soft: '#e2f3f6', end: false },
   { to: '/trajectory', label: 'Траектория', icon: MapIcon, accent: '#233e76', soft: '#e6ebf5', end: false },
   { to: '/decomposer', label: 'Декомпозиция', icon: PuzzlePieceIcon, accent: '#275e9f', soft: '#e7eef8', end: false },
@@ -50,6 +52,7 @@ const PARTNER_TABS: TabConfig[] = [
   { to: '/decomposer', label: 'Декомпозиция', icon: PuzzlePieceIcon, accent: '#0198af', soft: '#e2f3f6', end: false },
   { to: '/ethics', label: 'Этика', icon: ShieldCheckIcon, accent: '#256569', soft: '#e4f0f0', end: false },
   { to: '/profile', label: 'Профиль', icon: UserCircleIcon, accent: '#275e9f', soft: '#e7eef8', end: false },
+  { to: '/integrations', label: 'Интеграции', icon: LinkIcon, accent: '#256569', soft: '#e4f0f0', end: false },
   { to: '/partner/tasks/new', label: 'Новая задача', icon: PlusIcon, accent: '#0198af', soft: '#e2f3f6', end: false },
   { to: '/diagnostics', label: 'Диагностика', icon: ChartBarIcon, accent: '#0198af', soft: '#e2f3f6', end: false },
   { to: '/trajectory', label: 'Траектория', icon: MapIcon, accent: '#233e76', soft: '#e6ebf5', end: false },
@@ -77,6 +80,7 @@ const PAGE_TITLES: Record<string, { title: string; hint: string }> = {
   '/decomposer': { title: 'Декомпозиция', hint: 'запрос партнёра → учебные кейсы' },
   '/demo': { title: 'Сценарии и защита', hint: 'демо и таймер' },
   '/profile': { title: 'Профиль и настройки', hint: 'данные профиля и доступ' },
+  '/integrations': { title: 'Интеграции', hint: 'Telegram, почта и установка приложения' },
   '/partner/tasks': { title: 'Мои задачи', hint: 'задачи партнёра и отклики' },
   '/partner/tasks/new': { title: 'Новая задача', hint: 'публикация запроса индустрии' },
 };

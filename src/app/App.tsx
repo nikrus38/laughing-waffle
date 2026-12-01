@@ -9,6 +9,7 @@ import Matcher from '../features/matcher/Matcher';
 import Wallet from '../features/wallet/Wallet';
 import Ethics from '../features/ethics/Ethics';
 import Profile from '../features/profile/Profile';
+import Integrations from '../features/integrations/Integrations';
 const PartnerHome = lazy(() => import('../features/partner/PartnerHome'));
 const PartnerTasks = lazy(() => import('../features/partner/PartnerTasks'));
 const PartnerTaskForm = lazy(() => import('../features/partner/PartnerTaskForm'));
@@ -103,6 +104,7 @@ function App() {
           <Routes>
             <Route path="/" element={<RoleHome />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/integrations" element={<Integrations />} />
 
             {/* Студенческий кабинет */}
             <Route
