@@ -234,6 +234,7 @@ const TopBar: React.FC = () => {
             'flex items-end gap-1 border-b border-slate-200 px-3 pt-2 transition-colors',
             dragOver ? 'bg-[color:var(--brand-soft)]' : 'bg-[#e9edf3]',
           ].join(' ')}
+          data-tab-drop
           onDragOver={(event) => {
             if (!event.dataTransfer.types.includes('text/x-fintwin-route')) return;
             event.preventDefault();
