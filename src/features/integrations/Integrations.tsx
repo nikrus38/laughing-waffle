@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ChatBubbleLeftRightIcon,
   EnvelopeIcon,
@@ -7,6 +8,14 @@ import {
   ClockIcon,
 } from '@heroicons/react/24/outline';
 import { emailStatus, pwaStatus, telegramStatus, type ChannelStatus } from '../../domain/integrations';
+import { api } from '../../shared/api/client';
+
+interface ConsentPayload {
+  accepted: boolean;
+  acceptedAt: string | null;
+  documentUrl: string;
+  documentDate: string;
+}
 
 const TONE: Record<ChannelStatus['state'], string> = {
   active: 'bg-[var(--mint-soft)] text-[#056a78]',
@@ -21,6 +30,50 @@ const STATUS_ICON = {
 };
 
 const Integrations: React.FC = () => {
+  const [consent, setConsent] = useState<ConsentPayload & { loading: boolean }>({
+    accepted: false,
+    acceptedAt: null,
+    documentUrl: '/consent/',
+    documentDate: '',
+    loading: true,
+  });
+  const [modalOpen, setModalOpen] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [consentError, setConsentError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .get<ConsentPayload>('/api/consent/')
+      .then((data) => {
+        if (cancelled) return;
+        setConsent({ ...data, loading: false });
+        if (!data.accepted) setModalOpen(true);
+      })
+      .catch(() => {
+        if (!cancelled) setConsent((current) => ({ ...current, loading: false }));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const confirmConsent = async () => {
+    setSaving(true);
+    setConsentError(null);
+    try {
+      const data = await api.post<ConsentPayload>('/api/consent/', { accepted: true });
+      setConsent({ ...data, loading: false });
+      setModalOpen(false);
+      setChecked(false);
+    } catch {
+      setConsentError('Не удалось сохранить согласие. Повторите попытку.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const { telegram, email, pwa } = useMemo(() => {
     const webApp = (
       window as unknown as { Telegram?: { WebApp?: { initData?: string } } }
@@ -80,6 +133,34 @@ const Integrations: React.FC = () => {
           Сейчас работает только часть каналов — ниже честные статусы.
         </p>
       </header>
+
+      {!consent.loading && consent.accepted && (
+        <p className="mb-3 flex flex-wrap items-center gap-1 text-[10.5px] text-slate-500">
+          Согласие на обработку данных получено
+          {consent.acceptedAt ? ` · ${consent.acceptedAt}` : ''} ·
+          <a
+            href={consent.documentUrl}
+            target="_blank"
+            rel="noopener"
+            className="font-medium text-slate-600 underline underline-offset-2 hover:text-[color:var(--brand)]"
+          >
+            документ
+          </a>
+        </p>
+      )}
+
+      {!consent.loading && !consent.accepted && !modalOpen && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--gold-soft)] bg-[color:var(--gold-soft)]/50 px-3 py-2 text-[11px] text-[#8a6209]">
+          <span>Согласие на обработку данных не подтверждено — каналы не подключатся.</span>
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className="font-semibold underline underline-offset-2"
+          >
+            Подтвердить
+          </button>
+        </div>
+      )}
 
       <div className="grid gap-3 sm:grid-cols-3">
         {channels.map((channel) => {
@@ -147,6 +228,85 @@ const Integrations: React.FC = () => {
           отправляется, нечестно.
         </p>
       </section>
+
+      {modalOpen &&
+        createPortal(
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-slate-900/40 p-3 sm:items-center"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setModalOpen(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="consent-title"
+            className="my-auto w-full max-w-[460px] rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_24px_60px_-24px_rgba(11,31,58,0.6)]"
+          >
+            <h2 id="consent-title" className="text-base font-semibold text-[color:var(--ink)]">
+              Персональные данные
+            </h2>
+            <p className="mt-2 text-[12px] leading-snug text-slate-600">
+              Чтобы присылать напоминания, платформа хранит только контакт: адрес почты или
+              идентификатор чата Telegram. Без согласия каналы не подключаются, остальная
+              консоль работает как обычно.
+            </p>
+
+            <a
+              href={consent.documentUrl}
+              target="_blank"
+              rel="noopener"
+              className="mt-3 inline-flex text-[12px] font-medium text-[color:var(--brand)] underline underline-offset-2"
+            >
+              Согласие на обработку персональных данных
+            </a>
+
+            <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 p-3">
+              <input
+                type="checkbox"
+                checked={checked}
+                onChange={(event) => setChecked(event.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0"
+                style={{ accentColor: 'var(--brand)' }}
+              />
+              <span className="text-[11.5px] leading-snug text-slate-600">
+                Я прочитал(а) документ и согласен(на) на обработку персональных данных для
+                напоминаний. Согласие можно отозвать в любой момент.
+              </span>
+            </label>
+
+            {consentError && (
+              <p className="mt-2 text-[11px] text-[color:var(--danger)]">{consentError}</p>
+            )}
+
+            <div className="mt-4 flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="min-h-[40px] rounded-xl border border-slate-300 px-4 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50"
+              >
+                Позже
+              </button>
+              <button
+                type="button"
+                onClick={() => void confirmConsent()}
+                disabled={!checked || saving}
+                className="min-h-[40px] rounded-xl px-4 text-xs font-semibold text-white transition-opacity disabled:opacity-40"
+                style={{ background: 'var(--brand)' }}
+              >
+                {saving ? 'Сохраняем…' : 'Подтвердить'}
+              </button>
+            </div>
+
+            <p className="mt-3 text-[10px] leading-snug text-slate-400">
+              Версия документа {consent.documentDate || ''}. При изменении текста согласие
+              запрашивается заново.
+            </p>
+          </div>
+        </div>,
+        document.body,
+      )}
     </div>
   );
 };

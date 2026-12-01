@@ -56,6 +56,16 @@ def faq_page(request: HttpRequest) -> HttpResponse:
     return render(request, "web/faq.html")
 
 
+def consent_page(request: HttpRequest) -> HttpResponse:
+    from core.consent import CONSENT_DATE, CONSENT_VERSION
+
+    return render(
+        request,
+        "web/consent.html",
+        {"version": CONSENT_VERSION, "date": CONSENT_DATE},
+    )
+
+
 def status_page(request: HttpRequest) -> HttpResponse:
     """Публичная страница статуса: живые проверки, uptime за 30 дней, инциденты."""
     from core.monitoring import collect_status

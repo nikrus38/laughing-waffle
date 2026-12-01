@@ -3,6 +3,7 @@ from django.utils import timezone
 
 from .models import (
     AssistantMessage,
+    PersonalDataConsent,
     AssistantSettings,
     Barrier,
     EthicsDecision,
@@ -236,3 +237,19 @@ class AssistantSettingsAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request) -> bool:
         return AssistantSettings.objects.count() == 0
+
+
+@admin.register(PersonalDataConsent)
+class PersonalDataConsentAdmin(admin.ModelAdmin):
+    """?????? ??????: ???????? ?????? ?????????? ??? ????????? ?? ???????."""
+
+    list_display = ("accepted_at", "user", "version")
+    list_filter = ("version", "accepted_at")
+    search_fields = ("user__username", "user__display_name")
+    readonly_fields = ("user", "version", "accepted_at")
+
+    def has_add_permission(self, request) -> bool:
+        return False
+
+    def has_change_permission(self, request, obj=None) -> bool:
+        return False
