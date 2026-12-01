@@ -32,7 +32,7 @@ const InstallPrompt: React.FC = () => {
 
   return (
     <div
-      className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] left-1/2 z-30 w-[calc(100%-24px)] max-w-[456px] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl lg:bottom-6 lg:left-auto lg:right-6 lg:w-[340px] lg:translate-x-0"
+      className="fixed bottom-[calc(150px+env(safe-area-inset-bottom))] left-1/2 z-30 w-[calc(100%-24px)] max-w-[456px] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl lg:bottom-24 lg:left-auto lg:right-6 lg:w-[340px] lg:translate-x-0"
       role="region"
       aria-label="Установка приложения"
     >

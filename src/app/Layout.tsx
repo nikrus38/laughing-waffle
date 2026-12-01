@@ -4,6 +4,7 @@ import { useStore } from '../shared/store/useStore';
 import NavigationBar from '../shared/components/NavigationBar';
 import TopBar from '../shared/components/TopBar';
 import InstallPrompt from '../shared/components/InstallPrompt';
+import Assistant from '../features/assistant/Assistant';
 import ConnectionBanner from '../shared/components/ConnectionBanner';
 import Sidebar from './Sidebar';
 
@@ -48,6 +49,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           <NavigationBar />
         </div>
         <InstallPrompt />
+        <Assistant />
       </div>
     </div>
   );

@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   ArrowTopRightOnSquareIcon,
   Squares2X2Icon,
   UserIcon,
+  UserCircleIcon,
   HeartIcon,
   WalletIcon,
   ShieldCheckIcon,
@@ -14,6 +15,8 @@ import {
   PuzzlePieceIcon,
   MapIcon,
   PlayCircleIcon,
+  XMarkIcon,
+  CheckIcon,
 } from '@heroicons/react/24/outline';
 import ProfileMenu from './ProfileMenu';
 import { useStore } from '../store/useStore';
@@ -33,6 +36,12 @@ const STUDENT_TABS: TabConfig[] = [
   { to: '/matcher', label: 'Матч', icon: HeartIcon, accent: '#0198af', soft: '#e2f3f6', end: false },
   { to: '/wallet', label: 'Кошелёк', icon: WalletIcon, accent: '#b07d0a', soft: '#fdf3dc', end: false },
   { to: '/ethics', label: 'Этика', icon: ShieldCheckIcon, accent: '#256569', soft: '#e4f0f0', end: false },
+  { to: '/profile', label: 'Профиль', icon: UserCircleIcon, accent: '#275e9f', soft: '#e7eef8', end: false },
+  { to: '/diagnostics', label: 'Диагностика', icon: ChartBarIcon, accent: '#0198af', soft: '#e2f3f6', end: false },
+  { to: '/trajectory', label: 'Траектория', icon: MapIcon, accent: '#233e76', soft: '#e6ebf5', end: false },
+  { to: '/decomposer', label: 'Декомпозиция', icon: PuzzlePieceIcon, accent: '#275e9f', soft: '#e7eef8', end: false },
+  { to: '/patents', label: 'Патенты', icon: BeakerIcon, accent: '#b07d0a', soft: '#fdf3dc', end: false },
+  { to: '/demo', label: 'Защита', icon: PlayCircleIcon, accent: '#256569', soft: '#e4f0f0', end: false },
 ];
 
 const PARTNER_TABS: TabConfig[] = [
@@ -40,23 +49,21 @@ const PARTNER_TABS: TabConfig[] = [
   { to: '/partner/tasks', label: 'Мои задачи', icon: BriefcaseIcon, accent: '#275e9f', soft: '#e7eef8', end: false },
   { to: '/decomposer', label: 'Декомпозиция', icon: PuzzlePieceIcon, accent: '#0198af', soft: '#e2f3f6', end: false },
   { to: '/ethics', label: 'Этика', icon: ShieldCheckIcon, accent: '#256569', soft: '#e4f0f0', end: false },
-  { to: '/demo', label: 'Защита', icon: PlayCircleIcon, accent: '#b07d0a', soft: '#fdf3dc', end: false },
+  { to: '/profile', label: 'Профиль', icon: UserCircleIcon, accent: '#275e9f', soft: '#e7eef8', end: false },
+  { to: '/partner/tasks/new', label: 'Новая задача', icon: PlusIcon, accent: '#0198af', soft: '#e2f3f6', end: false },
+  { to: '/diagnostics', label: 'Диагностика', icon: ChartBarIcon, accent: '#0198af', soft: '#e2f3f6', end: false },
+  { to: '/trajectory', label: 'Траектория', icon: MapIcon, accent: '#233e76', soft: '#e6ebf5', end: false },
+  { to: '/patents', label: 'Патенты', icon: BeakerIcon, accent: '#b07d0a', soft: '#fdf3dc', end: false },
+  { to: '/demo', label: 'Защита', icon: PlayCircleIcon, accent: '#256569', soft: '#e4f0f0', end: false },
 ];
 
-const STUDENT_EXTRA_TABS = [
-  { to: '/diagnostics', label: 'Диагностика', icon: ChartBarIcon },
-  { to: '/trajectory', label: 'Траектория', icon: MapIcon },
-  { to: '/patents', label: 'Радар патентов', icon: BeakerIcon },
-  { to: '/decomposer', label: 'Декомпозиция', icon: PuzzlePieceIcon },
-  { to: '/demo', label: 'Сценарии и защита', icon: PlayCircleIcon },
-];
+const DEFAULT_PINNED: Record<string, string[]> = {
+  student: ['/', '/twin', '/matcher', '/wallet', '/ethics'],
+  partner: ['/', '/partner/tasks', '/decomposer', '/ethics', '/demo'],
+};
 
-const PARTNER_EXTRA_TABS = [
-  { to: '/partner/tasks/new', label: 'Новая задача', icon: PlusIcon },
-  { to: '/diagnostics', label: 'Диагностика', icon: ChartBarIcon },
-  { to: '/trajectory', label: 'Траектория', icon: MapIcon },
-  { to: '/patents', label: 'Радар патентов', icon: BeakerIcon },
-];
+const MAX_TABS = 8;
+const STORAGE = 'fintwin-tabs-v1';
 
 const PAGE_TITLES: Record<string, { title: string; hint: string }> = {
   '/': { title: 'Обзор', hint: 'сводка траектории и FinCoin' },
@@ -69,10 +76,22 @@ const PAGE_TITLES: Record<string, { title: string; hint: string }> = {
   '/patents': { title: 'Радар патентов', hint: 'предиктивная наука' },
   '/decomposer': { title: 'Декомпозиция', hint: 'запрос партнёра → учебные кейсы' },
   '/demo': { title: 'Сценарии и защита', hint: 'демо и таймер' },
-  '/profile': { title: 'Профиль и настройки', hint: 'имя, курс, интересы и доступ' },
+  '/profile': { title: 'Профиль и настройки', hint: 'данные профиля и доступ' },
   '/partner/tasks': { title: 'Мои задачи', hint: 'задачи партнёра и отклики' },
   '/partner/tasks/new': { title: 'Новая задача', hint: 'публикация запроса индустрии' },
 };
+
+function loadPinned(role: string, catalog: TabConfig[]): string[] {
+  try {
+    const raw = window.localStorage.getItem(`${STORAGE}:${role}`);
+    const saved = raw ? (JSON.parse(raw) as string[]) : null;
+    const valid = (saved ?? []).filter((to) => catalog.some((tab) => tab.to === to));
+    if (valid.length > 0) return valid.slice(0, MAX_TABS);
+  } catch {
+    /* приватный режим — работаем на значениях по умолчанию */
+  }
+  return DEFAULT_PINNED[role] ?? ['/'];
+}
 
 const TopBar: React.FC = () => {
   const user = useStore((s) => s.user);
@@ -81,8 +100,20 @@ const TopBar: React.FC = () => {
   const account = useStore((s) => s.account);
   const location = useLocation();
 
+  const isPartner = userRole === 'partner';
+  const catalog = isPartner ? PARTNER_TABS : STUDENT_TABS;
+
   const [plusOpen, setPlusOpen] = useState(false);
   const plusRef = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState<string[]>(() => loadPinned(userRole, catalog));
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(`${STORAGE}:${userRole}`, JSON.stringify(pinned));
+    } catch {
+      /* без localStorage вкладки живут до перезагрузки */
+    }
+  }, [pinned, userRole]);
 
   useEffect(() => {
     if (!plusOpen) return;
@@ -102,6 +133,23 @@ const TopBar: React.FC = () => {
 
   useEffect(() => setPlusOpen(false), [location.pathname]);
 
+  const tabs = useMemo(
+    () => pinned.map((to) => catalog.find((tab) => tab.to === to)).filter(Boolean) as TabConfig[],
+    [pinned, catalog],
+  );
+
+  const addTab = (to: string) => {
+    setPinned((current) => {
+      if (current.includes(to)) return current;
+      if (current.length >= MAX_TABS) return current;
+      return [...current, to];
+    });
+  };
+
+  const removeTab = (to: string) => {
+    setPinned((current) => (current.length > 1 ? current.filter((item) => item !== to) : current));
+  };
+
   const initials = user.displayName
     .split(' ')
     .slice(0, 2)
@@ -109,9 +157,6 @@ const TopBar: React.FC = () => {
     .join('');
 
   const firstName = user.displayName.split(' ')[0] ?? user.displayName;
-  const isPartner = userRole === 'partner';
-  const primaryTabs = isPartner ? PARTNER_TABS : STUDENT_TABS;
-  const extraTabs = isPartner ? PARTNER_EXTRA_TABS : STUDENT_EXTRA_TABS;
 
   const page =
     location.pathname === '/' && isPartner
@@ -120,7 +165,7 @@ const TopBar: React.FC = () => {
         (location.pathname.startsWith('/partner/tasks/')
           ? { title: 'Задача партнёра', hint: 'редактирование и требования' }
           : { title: 'Консоль', hint: 'ФинТвин' });
-  const activeTab = primaryTabs.find((tab) => tab.to === location.pathname);
+  const activeTab = catalog.find((tab) => tab.to === location.pathname);
 
   return (
     <>
@@ -185,47 +230,59 @@ const TopBar: React.FC = () => {
         />
         <div className="flex items-end gap-1 border-b border-slate-200 bg-[#e9edf3] px-3 pt-2">
           <div className="flex min-w-0 flex-1 items-end gap-1 overflow-x-auto">
-            {primaryTabs.map((tab) => {
+            {tabs.map((tab) => {
               const Icon = tab.icon;
               return (
-                <NavLink
-                  key={tab.to}
-                  to={tab.to}
-                  end={tab.end}
-                  className={({ isActive }) =>
-                    [
-                      'group relative flex h-9 max-w-[168px] min-w-0 items-center gap-2 rounded-t-[10px] border border-b-0 px-3 text-xs transition-colors',
-                      isActive
-                        ? 'border-slate-200 bg-white font-semibold text-[color:var(--ink)]'
-                        : 'border-transparent bg-slate-200/60 text-slate-500 hover:bg-slate-200 hover:text-slate-700',
-                    ].join(' ')
-                  }
-                  style={({ isActive }) => (isActive ? { boxShadow: '0 1px 0 #fff' } : undefined)}
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span
-                        className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] transition-colors"
-                        style={
-                          isActive
-                            ? { background: tab.soft, color: tab.accent }
-                            : { background: 'rgba(255,255,255,0.8)', color: '#94a3b8' }
-                        }
-                        aria-hidden="true"
-                      >
-                        <Icon className="h-3 w-3" />
-                      </span>
-                      <span className="truncate">{tab.label}</span>
-                      {isActive && (
+                <div key={tab.to} className="relative shrink-0">
+                  <NavLink
+                    to={tab.to}
+                    end={tab.end}
+                    className={({ isActive }) =>
+                      [
+                        'group relative flex h-9 max-w-[176px] min-w-0 items-center gap-2 rounded-t-[10px] border border-b-0 py-0 pl-3 pr-8 text-xs transition-colors',
+                        isActive
+                          ? 'border-slate-200 bg-white font-semibold text-[color:var(--ink)]'
+                          : 'border-transparent bg-slate-200/60 text-slate-500 hover:bg-slate-200 hover:text-slate-700',
+                      ].join(' ')
+                    }
+                    style={({ isActive }) => (isActive ? { boxShadow: '0 1px 0 #fff' } : undefined)}
+                  >
+                    {({ isActive }) => (
+                      <>
                         <span
-                          className="absolute left-3 right-3 top-0 h-[2px] rounded-b"
-                          style={{ background: tab.accent }}
+                          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] transition-colors"
+                          style={
+                            isActive
+                              ? { background: tab.soft, color: tab.accent }
+                              : { background: 'rgba(255,255,255,0.8)', color: '#94a3b8' }
+                          }
                           aria-hidden="true"
-                        />
-                      )}
-                    </>
+                        >
+                          <Icon className="h-3 w-3" />
+                        </span>
+                        <span className="truncate">{tab.label}</span>
+                        {isActive && (
+                          <span
+                            className="absolute left-3 right-8 top-0 h-[2px] rounded-b"
+                            style={{ background: tab.accent }}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </>
+                    )}
+                  </NavLink>
+                  {tabs.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeTab(tab.to)}
+                      aria-label={`Убрать вкладку «${tab.label}»`}
+                      title="Убрать вкладку"
+                      className="absolute right-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-700"
+                    >
+                      <XMarkIcon className="h-3 w-3" aria-hidden="true" />
+                    </button>
                   )}
-                </NavLink>
+                </div>
               );
             })}
           </div>
@@ -236,7 +293,8 @@ const TopBar: React.FC = () => {
               onClick={() => setPlusOpen((value) => !value)}
               aria-expanded={plusOpen}
               aria-haspopup="menu"
-              aria-label="Все разделы"
+              aria-label="Добавить вкладку"
+              title="Добавить вкладку"
               className="flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 hover:text-[color:var(--ink)]"
             >
               <PlusIcon className="h-4 w-4" aria-hidden="true" />
@@ -245,25 +303,39 @@ const TopBar: React.FC = () => {
             {plusOpen && (
               <div
                 role="menu"
-                className="absolute right-0 top-full z-40 mt-1 w-60 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl"
+                className="absolute right-0 top-full z-40 mt-1 w-64 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl"
               >
-                <p className="px-2 pb-1 pt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Ещё разделы
+                <p className="px-2 pb-1 pt-1 text-[10px] text-slate-400">
+                  Вкладки · до {MAX_TABS}
                 </p>
-                {extraTabs.map((tab) => {
+                {catalog.map((tab) => {
                   const Icon = tab.icon;
+                  const isPinned = pinned.includes(tab.to);
                   return (
                     <Link
                       key={tab.to}
                       to={tab.to}
                       role="menuitem"
+                      onClick={() => addTab(tab.to)}
                       className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-xs font-medium text-[color:var(--ink)] transition-colors hover:bg-slate-100"
                     >
-                      <Icon className="h-4 w-4 text-slate-500" aria-hidden="true" />
-                      {tab.label}
+                      <Icon className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                      <span className="flex-1 truncate">{tab.label}</span>
+                      {isPinned && (
+                        <CheckIcon
+                          className="h-3.5 w-3.5 shrink-0"
+                          style={{ color: 'var(--brand)' }}
+                          aria-hidden="true"
+                        />
+                      )}
                     </Link>
                   );
                 })}
+                {pinned.length >= MAX_TABS && (
+                  <p className="px-2 pb-1 pt-1 text-[10px] text-slate-400">
+                    Лимит вкладок: закройте одну, чтобы добавить новую.
+                  </p>
+                )}
               </div>
             )}
           </div>

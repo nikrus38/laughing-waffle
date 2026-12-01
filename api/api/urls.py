@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import partner_views, views
+from . import assistant_views, partner_views, views
 
 urlpatterns = [
     path("auth/register/", views.register, name="api-register"),
@@ -22,6 +22,7 @@ urlpatterns = [
     path("csrf/", views.csrf, name="api-csrf"),
     path("health/", views.health, name="api-health"),
     path("status/", views.service_status, name="api-status"),
+    path("assistant/", assistant_views.chat, name="api-assistant"),
     path("partner/overview/", partner_views.overview, name="api-partner-overview"),
     path("partner/tasks/", partner_views.tasks, name="api-partner-tasks"),
     path("partner/tasks/<str:code>/", partner_views.task_detail, name="api-partner-task"),

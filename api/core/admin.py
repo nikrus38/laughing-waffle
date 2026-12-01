@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.utils import timezone
 
 from .models import (
+    AssistantMessage,
     Barrier,
     EthicsDecision,
     EthicsRule,
@@ -208,3 +209,17 @@ class StatusSampleAdmin(admin.ModelAdmin):
 
     def has_change_permission(self, request, obj=None) -> bool:
         return False
+
+
+@admin.register(AssistantMessage)
+class AssistantMessageAdmin(admin.ModelAdmin):
+    """??????? ? ????? ???????: ??????, ????? ???????? ??????? ????????."""
+
+    list_display = ("created_at", "user", "role", "mode", "text_short")
+    list_filter = ("role", "mode", "created_at")
+    search_fields = ("text", "user__username")
+    date_hierarchy = "created_at"
+
+    @admin.display(description="?????????")
+    def text_short(self, obj: AssistantMessage) -> str:
+        return (obj.text[:80] + "?") if len(obj.text) > 80 else obj.text
