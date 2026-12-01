@@ -24,13 +24,19 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         isDashboard ? 'lg:bg-[color:var(--dash-bg)]' : '',
       ].join(' ')}
     >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-[color:var(--brand)] focus:shadow-lg"
+      >
+        ??????? ? ???????????
+      </a>
       <Sidebar />
 
       <div className="lg:pl-[264px]">
         <TopBar />
         <ConnectionBanner />
 
-        <main className="mx-auto w-full max-w-[480px] px-4 pb-28 pt-4 lg:max-w-[1180px] lg:px-8 lg:pb-16 lg:pt-6">
+        <main id="main" className="mx-auto w-full max-w-[480px] px-4 pb-28 pt-4 lg:max-w-[1180px] lg:px-8 lg:pb-16 lg:pt-6">
           <div
             key={location.pathname}
             className={['page-enter', isDashboard ? '' : 'lg:max-w-5xl'].join(' ')}
