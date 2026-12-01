@@ -239,6 +239,18 @@ def _match_rule(text: str) -> str | None:
     return None
 
 
+def assistant_settings() -> dict:
+    """Промт и модель из БД; пустой промт — встроенный из кода."""
+    from core.models import AssistantSettings
+
+    row = AssistantSettings.objects.first()
+    return {
+        "systemPrompt": (row.system_prompt if row and row.system_prompt.strip() else SYSTEM_PROMPT),
+        "modelName": row.model_name if row else "",
+        "aiEnabled": bool(row and row.ai_enabled),
+    }
+
+
 def answer(user, text: str, mode: str = "rules") -> str:
     """Возвращает ответ ассистента. Ничего не сохраняет — это делает API."""
     if is_out_of_scope(text):
@@ -250,10 +262,16 @@ def answer(user, text: str, mode: str = "rules") -> str:
 
     if mode == "ai":
         ctx = _context(user)
+        settings = assistant_settings()
+        model = settings["modelName"]
+        tail = (
+            f"Модель «{model}» указана в настройках, но клиент ещё не подключён."
+            if model
+            else "Модель подключим отдельно — тогда этот же системный промт даст свободные ответы."
+        )
         return (
             f"ИИ-режим пока работает без модели: я сохранил контекст диалога "
-            f"({ctx['name']}, роль «{ctx['role']}»). "
-            "Модель подключим отдельно — тогда этот же системный промт даст свободные ответы. "
+            f"({ctx['name']}, роль «{ctx['role']}»). {tail} "
             "Пока переключитесь на простой режим и спросите про FinCoin, задачи, этику или партнёрский кабинет."
         )
 

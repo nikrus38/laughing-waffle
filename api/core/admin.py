@@ -3,6 +3,7 @@ from django.utils import timezone
 
 from .models import (
     AssistantMessage,
+    AssistantSettings,
     Barrier,
     EthicsDecision,
     EthicsRule,
@@ -223,3 +224,15 @@ class AssistantMessageAdmin(admin.ModelAdmin):
     @admin.display(description="?????????")
     def text_short(self, obj: AssistantMessage) -> str:
         return (obj.text[:80] + "?") if len(obj.text) > 80 else obj.text
+
+
+@admin.register(AssistantSettings)
+class AssistantSettingsAdmin(admin.ModelAdmin):
+    """???? ??????: ?????, ?????? ? ???? ??-?????? ???????? ??? ??????."""
+
+    fields = ("system_prompt", "model_name", "ai_enabled", "updated_at")
+    readonly_fields = ("updated_at",)
+    list_display = ("__str__", "ai_enabled", "model_name", "updated_at")
+
+    def has_add_permission(self, request) -> bool:
+        return AssistantSettings.objects.count() == 0

@@ -3,7 +3,7 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 
-from core.models import AssistantMessage
+from core.models import AssistantMessage, AssistantSettings
 
 User = get_user_model()
 
@@ -103,3 +103,36 @@ def test_history_is_stored_per_user(client, student):
 def test_empty_message_rejected(client, student):
     client.force_login(student)
     assert send(client, "   ").status_code == 400
+
+
+@pytest.mark.django_db
+def test_settings_defaults_are_exposed(client, student):
+    client.force_login(student)
+    data = client.get("/api/assistant/").json()
+
+    assert data["aiEnabled"] is False
+    assert data["modelName"] == ""
+
+
+@pytest.mark.django_db
+def test_settings_enable_ai_and_name_model(client, student):
+    AssistantSettings.objects.create(ai_enabled=True, model_name="demo-model", system_prompt="")
+
+    client.force_login(student)
+    data = client.get("/api/assistant/").json()
+    assert data["aiEnabled"] is True
+    assert data["modelName"] == "demo-model"
+
+    response = send(client, "?????? ???????????", mode="ai")
+    reply = response.json()["messages"][1]["text"]
+    assert "demo-model" in reply
+
+
+@pytest.mark.django_db
+def test_settings_are_singleton(client, student):
+    first = AssistantSettings.objects.create(system_prompt="??????")
+    second = AssistantSettings.objects.create(system_prompt="??????")
+
+    assert first.pk == 1
+    assert second.pk == 1
+    assert AssistantSettings.objects.count() == 1

@@ -104,6 +104,7 @@ const TopBar: React.FC = () => {
   const catalog = isPartner ? PARTNER_TABS : STUDENT_TABS;
 
   const [plusOpen, setPlusOpen] = useState(false);
+  const [dragOver, setDragOver] = useState(false);
   const plusRef = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState<string[]>(() => loadPinned(userRole, catalog));
 
@@ -228,7 +229,26 @@ const TopBar: React.FC = () => {
           style={{ background: 'linear-gradient(90deg, #233e76 0%, #0198af 100%)' }}
           aria-hidden="true"
         />
-        <div className="flex items-end gap-1 border-b border-slate-200 bg-[#e9edf3] px-3 pt-2">
+        <div
+          className={[
+            'flex items-end gap-1 border-b border-slate-200 px-3 pt-2 transition-colors',
+            dragOver ? 'bg-[color:var(--brand-soft)]' : 'bg-[#e9edf3]',
+          ].join(' ')}
+          onDragOver={(event) => {
+            if (!event.dataTransfer.types.includes('text/x-fintwin-route')) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(event) => {
+            const to = event.dataTransfer.getData('text/x-fintwin-route');
+            setDragOver(false);
+            if (!to || !catalog.some((tab) => tab.to === to)) return;
+            event.preventDefault();
+            addTab(to);
+          }}
+        >
           <div className="flex min-w-0 flex-1 items-end gap-1 overflow-x-auto">
             {tabs.map((tab) => {
               const Icon = tab.icon;
@@ -286,6 +306,12 @@ const TopBar: React.FC = () => {
               );
             })}
           </div>
+
+          {dragOver && (
+            <span className="mb-2 shrink-0 rounded-lg border border-dashed border-[color:var(--brand)] px-2 py-1 text-[10px] font-medium text-[color:var(--brand)]">
+              ?????????, ????? ?????????
+            </span>
+          )}
 
           <div className="relative shrink-0 self-center pb-1.5" ref={plusRef}>
             <button

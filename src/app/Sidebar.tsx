@@ -275,6 +275,12 @@ const Sidebar: React.FC = () => {
                   <NavLink
                     to={to}
                     end={end}
+                    draggable
+                    onDragStart={(event) => {
+                      event.dataTransfer.setData('text/x-fintwin-route', to);
+                      event.dataTransfer.effectAllowed = 'copy';
+                    }}
+                    title="????? ?????????? ?? ??????? ?????? ???????"
                     className={({ isActive }) =>
                       [
                         'group relative flex min-h-[36px] items-center gap-2.5 rounded-lg px-2.5 text-[13px] transition-colors',
