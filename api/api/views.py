@@ -59,6 +59,11 @@ def _twin_for(user) -> Twin:
     return twin
 
 
+def _can_award_demo(user) -> bool:
+    """????-?????????? ? ?????? ????-???????? ? ?????????????."""
+    return bool(user.is_staff or user.username == seed_data.DEMO_STUDENT["username"])
+
+
 def _balance(user) -> int:
     return sum(entry.amount for entry in user.ledger_entries.all())
 
@@ -261,6 +266,7 @@ def bootstrap(request):
             "forecast": seed_data.FORECAST,
             "decomposePresets": PRESETS,
             "coinAmounts": COIN_AMOUNTS,
+            "canAwardDemo": _can_award_demo(user),
             "mode": "server",
         }
     )
@@ -375,6 +381,12 @@ def ledger_award(request):
     if request.user.role == User.Role.PARTNER:
         return Response(
             {"detail": "FinCoin начисляется студенту за вклад, партнёр его не получает."},
+            status=status.HTTP_403_FORBIDDEN,
+        )
+
+    if not _can_award_demo(request.user):
+        return Response(
+            {"detail": "Демо-начисления доступны только демо-аккаунтам и администрации."},
             status=status.HTTP_403_FORBIDDEN,
         )
 

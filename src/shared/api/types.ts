@@ -45,6 +45,7 @@ export interface BootstrapPayload {
   }>;
   barriers: Barrier[];
   coinAmounts: Record<FinCoinAction, number>;
+  canAwardDemo: boolean;
   mode: 'server';
 }
 

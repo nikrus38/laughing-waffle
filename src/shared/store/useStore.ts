@@ -237,6 +237,9 @@ interface AppState {
   finCoinBalance: number;
   ledger: LedgerEntry[];
 
+  /** ????-??????????: ?????? ????-??????? ? ?????????????. */
+  canAwardDemo: boolean;
+
   availableTasks: PartnerTask[];
   appliedTaskIds: string[];
   skippedTaskIds: string[];
@@ -325,6 +328,7 @@ export const useStore = create<AppState>((set, get) => ({
 
   finCoinBalance: initialBalance,
   ledger: initialLedger,
+  canAwardDemo: true,
 
   availableTasks: mockTasks,
   appliedTaskIds: [],
@@ -384,6 +388,7 @@ export const useStore = create<AppState>((set, get) => ({
       },
       finCoinBalance: payload.balance,
       ledger: payload.ledger,
+      canAwardDemo: payload.canAwardDemo,
       availableTasks: tasks,
       appliedTaskIds: payload.appliedTaskIds,
       modules: payload.modules,

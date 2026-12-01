@@ -289,3 +289,31 @@ def test_logout_requires_post(client, catalog):
     client.force_login(catalog)
     assert client.get("/logout/").status_code == 405
     assert client.post("/logout/").status_code == 302
+
+
+@pytest.mark.django_db
+def test_regular_user_cannot_award_demo_coins(client, catalog):
+    User.objects.create_user(username="student2", password="student2026")
+
+    assert client.login(username="student2", password="student2026")
+    response = client.post(
+        "/api/ledger/award/",
+        data={"action": "data_challenge", "basis": "??? ???? ????????"},
+        content_type="application/json",
+    )
+    assert response.status_code == 403
+    assert client.get("/api/bootstrap/").json()["canAwardDemo"] is False
+
+
+@pytest.mark.django_db
+def test_staff_can_award_demo_coins(client, catalog):
+    staff = User.objects.create_user(username="staff", password="staff2026", is_staff=True)
+    client.force_login(staff)
+
+    assert client.get("/api/bootstrap/").json()["canAwardDemo"] is True
+    response = client.post(
+        "/api/ledger/award/",
+        data={"action": "data_challenge", "basis": "???? ??? ????????"},
+        content_type="application/json",
+    )
+    assert response.status_code == 200
