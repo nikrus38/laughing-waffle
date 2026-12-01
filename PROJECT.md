@@ -15,10 +15,10 @@
 
 | Параметр | Значение |
 | --- | --- |
-| Публичный адрес | https://fintwin.duckdns.org |
-| Консоль | https://fintwin.duckdns.org/app/ |
-| Статус платформы | https://fintwin.duckdns.org/status/ |
-| Документация API | https://fintwin.duckdns.org/docs/ |
+| Публичный адрес | https://finunitwini.duckdns.org |
+| Консоль | https://finunitwini.duckdns.org/app/ |
+| Статус платформы | https://finunitwini.duckdns.org/status/ |
+| Документация API | https://finunitwini.duckdns.org/docs/ |
 | Сервер | VPS 2.27.42.70, Ubuntu 26.04, Docker Compose |
 | Срок сдачи | 21 декабря 2026 |
 

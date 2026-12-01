@@ -1,6 +1,6 @@
 [Unit]
 Description=ФинТвин: замер доступности API, базы, реестра и сайта
-Documentation=https://fintwin.duckdns.org/status/
+Documentation=https://finunitwini.duckdns.org/status/
 After=docker.service
 
 [Service]

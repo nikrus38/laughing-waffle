@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from textwrap import dedent
 
-BASE_URL = "https://fintwin.duckdns.org"
+BASE_URL = "https://finunitwini.duckdns.org"
 
 HERO_STATS = [
     {"value": "18", "label": "эндпоинтов"},
@@ -581,14 +581,14 @@ DOC_NAV = _nav()
 QUICKSTART = dedent(
     """\
     # 1. Получить CSRF-cookie и войти демо-студентом
-    curl -c cookies.txt https://fintwin.duckdns.org/api/csrf/
-    curl -b cookies.txt -c cookies.txt -X POST https://fintwin.duckdns.org/demo-login/
+    curl -c cookies.txt https://finunitwini.duckdns.org/api/csrf/
+    curl -b cookies.txt -c cookies.txt -X POST https://finunitwini.duckdns.org/demo-login/
 
     # 2. Забрать всё, что нужно консоли, одним запросом
-    curl -b cookies.txt https://fintwin.duckdns.org/api/bootstrap/
+    curl -b cookies.txt https://finunitwini.duckdns.org/api/bootstrap/
 
     # 3. Начислить FinCoin за задачу партнёра
-    curl -b cookies.txt -X POST https://fintwin.duckdns.org/api/ledger/award/ \\
+    curl -b cookies.txt -X POST https://finunitwini.duckdns.org/api/ledger/award/ \\
       -H "Content-Type: application/json" \\
       -H "X-CSRFToken: $(grep csrftoken cookies.txt | awk '{print $7}')" \\
       -d '{"action": "data_challenge", "basis": "task-02: автотесты пройдены"}'

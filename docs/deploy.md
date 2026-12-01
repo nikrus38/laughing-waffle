@@ -6,14 +6,14 @@
 ## Что нужно
 
 - VPS с Ubuntu 22.04/24.04 и SSH-доступом (root или sudo).
-- Поддомен на [duckdns.org](https://www.duckdns.org), например `fintwin.duckdns.org`.
+- Поддомен на [duckdns.org](https://www.duckdns.org), например `finunitwini.duckdns.org`.
 - Открытые порты **22, 80, 443**.
 
 ## 1. DuckDNS
 
 1. Войдите через GitHub/Google, создайте поддомен `fintwin`.
 2. В поле `current ip` укажите публичный IP сервера и нажмите `update ip`.
-3. Проверьте: `nslookup fintwin.duckdns.org` должен вернуть IP сервера.
+3. Проверьте: `nslookup finunitwini.duckdns.org` должен вернуть IP сервера.
 4. Если IP динамический, настройте обновление по cron (DuckDNS даёт ссылку `update?domains=...&token=...`).
 
 ## 2. Сервер
@@ -81,7 +81,7 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 ```bash
 docker compose -f deploy/docker-compose.yml ps
 docker compose -f deploy/docker-compose.yml logs -f web
-curl -I https://fintwin.duckdns.org/
+curl -I https://finunitwini.duckdns.org/
 ```
 
 Caddy сам выпустит сертификат, когда DNS уже указывает на сервер и порт 80 открыт.
@@ -92,7 +92,7 @@ Caddy сам выпустит сертификат, когда DNS уже ука
 В BotFather:
 
 1. `/mybots` → ваш бот → `Bot Settings` → `Menu Button` → `Configure menu button`.
-2. URL: `https://fintwin.duckdns.org/app/`.
+2. URL: `https://finunitwini.duckdns.org/app/`.
 3. Для трёх сценариев можно сделать ссылки вида
    `https://t.me/<bot>?startapp=scenario-1` (обрабатывается в `TelegramBridge`).
 

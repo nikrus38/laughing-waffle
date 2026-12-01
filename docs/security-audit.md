@@ -1,7 +1,7 @@
 # Аудит безопасности «ФинТвин»
 
 Проверены исходники Django/React, конфигурация Docker/Caddy и живой домен
-`fintwin.duckdns.org`. Проверки пассивные и неразрушающие: чтение кода, заголовки,
+`finunitwini.duckdns.org`. Проверки пассивные и неразрушающие: чтение кода, заголовки,
 коды ответов, куки. Никаких атак на чужие системы не выполнялось.
 
 ## Что исправлено
@@ -44,7 +44,7 @@
 ## Как перепроверить
 
 ```bash
-curl -sI https://fintwin.duckdns.org/ | grep -Ei 'strict-transport|content-security|permissions'
-curl -s -o /dev/null -w '%{http_code}\n' https://fintwin.duckdns.org/logout/   # 405
-curl -s -o /dev/null -w '%{http_code}\n' https://fintwin.duckdns.org/api/assistant/  # 403
+curl -sI https://finunitwini.duckdns.org/ | grep -Ei 'strict-transport|content-security|permissions'
+curl -s -o /dev/null -w '%{http_code}\n' https://finunitwini.duckdns.org/logout/   # 405
+curl -s -o /dev/null -w '%{http_code}\n' https://finunitwini.duckdns.org/api/assistant/  # 403
 ```

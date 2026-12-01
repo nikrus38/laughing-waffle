@@ -14,11 +14,11 @@
 
 | Что | Где |
 | --- | --- |
-| Публичный сайт | https://fintwin.duckdns.org |
-| Консоль | https://fintwin.duckdns.org/app/ |
-| Документация API | https://fintwin.duckdns.org/docs/ |
-| Статус платформы | https://fintwin.duckdns.org/status/ |
-| Админка | https://fintwin.duckdns.org/admin/ |
+| Публичный сайт | https://finunitwini.duckdns.org |
+| Консоль | https://finunitwini.duckdns.org/app/ |
+| Документация API | https://finunitwini.duckdns.org/docs/ |
+| Статус платформы | https://finunitwini.duckdns.org/status/ |
+| Админка | https://finunitwini.duckdns.org/admin/ |
 | Репозиторий | https://github.com/nikrus38/laughing-waffle |
 
 ---
