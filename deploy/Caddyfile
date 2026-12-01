@@ -1,7 +1,17 @@
 {$DOMAIN} {
 	encode gzip zstd
 
-	# Статика Django (collectstatic) — отдаёт Caddy, не gunicorn
+	# Заголовки безопасности на всём домене: статика, API и страницы
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "same-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+
+	# Собранная Django-статика: отдаёт Caddy, не gunicorn
 	handle_path /static/* {
 		root * /srv/static
 		file_server

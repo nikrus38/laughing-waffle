@@ -282,3 +282,10 @@ def test_me_patch_rejects_too_many_interests(api):
 def test_me_patch_rejects_bad_course(api):
     response = api.patch("/api/me/", data={"course": 7}, content_type="application/json")
     assert response.status_code == 400
+
+
+@pytest.mark.django_db
+def test_logout_requires_post(client, catalog):
+    client.force_login(catalog)
+    assert client.get("/logout/").status_code == 405
+    assert client.post("/logout/").status_code == 302

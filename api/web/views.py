@@ -138,7 +138,7 @@ def register_page(request: HttpRequest) -> HttpResponse:
     return render(request, "web/register.html", {"error": error})
 
 
-@require_http_methods(["POST", "GET"])
+@require_http_methods(["POST"])
 def logout_page(request: HttpRequest) -> HttpResponse:
     logout(request)
     return redirect(reverse("landing"))
