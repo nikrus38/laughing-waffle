@@ -24,7 +24,7 @@
       </p>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
+    <div class="hero-visual" data-tilt aria-hidden="true">
       <div class="app-frame">
         <div class="app-topbar">
           <span class="avatar">АП</span>
@@ -209,4 +209,52 @@
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+  (function () {
+    var zone = document.querySelector('[data-tilt]');
+    if (!zone) return;
+    var card = zone.querySelector('.app-frame');
+    if (!card) return;
+
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!fine.matches || reduce.matches) return;
+
+    var MAX = 7;
+    var frame = 0;
+
+    function set(x, y) {
+      card.style.setProperty('--tilt-y', (x * MAX).toFixed(2) + 'deg');
+      card.style.setProperty('--tilt-x', (-y * MAX).toFixed(2) + 'deg');
+      card.style.setProperty('--lift', '-10px');
+    }
+
+    zone.addEventListener('pointermove', function (event) {
+      var rect = zone.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width - 0.5;
+      var y = (event.clientY - rect.top) / rect.height - 0.5;
+      x = Math.max(-0.5, Math.min(0.5, x));
+      y = Math.max(-0.5, Math.min(0.5, y));
+      zone.classList.add('is-tilting');
+      if (frame) return;
+      frame = window.requestAnimationFrame(function () {
+        frame = 0;
+        set(x, y);
+      });
+    });
+
+    function reset() {
+      zone.classList.remove('is-tilting');
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+      card.style.setProperty('--lift', '0px');
+    }
+
+    zone.addEventListener('pointerleave', reset);
+    zone.addEventListener('pointercancel', reset);
+  })();
+</script>
 {% endblock %}
