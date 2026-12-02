@@ -271,3 +271,22 @@ def favicon(request: HttpRequest) -> HttpResponse:
 
 def healthz(request: HttpRequest) -> JsonResponse:
     return JsonResponse({"status": "ok", "demo": True})
+
+
+def humans(request: HttpRequest) -> HttpResponse:
+    """humans.txt — стандартный файл авторства рядом с сайтом."""
+    body = "\n".join(
+        [
+            "/* TEAM */",
+            "Автор и разработчик: Никита Карамуллин",
+            "Проект: ФинТвин — Университет 4.0",
+            "Сайт: https://finunitwini.duckdns.org",
+            "Год: 2026",
+            "",
+            "/* SITE */",
+            "Стек: Django, React, PostgreSQL, Caddy",
+            "Язык: русский",
+            "",
+        ]
+    )
+    return HttpResponse(body, content_type="text/plain; charset=utf-8")

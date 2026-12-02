@@ -22,6 +22,7 @@ urlpatterns = [
     path("sw.js", views.service_worker, name="service-worker"),
     path("offline/", views.offline, name="offline"),
     path("favicon.ico", views.favicon, name="favicon"),
+    path("humans.txt", views.humans, name="humans"),
     path("healthz", views.healthz, name="healthz"),
     path("assets/<path:path>", views.console_assets, name="console-assets"),
     path("app/", views.console, name="console"),
