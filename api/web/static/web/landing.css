@@ -226,6 +226,7 @@ p {
 
 .site-nav {
   display: flex;
+  align-items: center;
   gap: 22px;
   margin-left: 12px;
   font-size: 14px;
@@ -234,6 +235,7 @@ p {
 }
 
 .site-nav a {
+  white-space: nowrap;
   transition: color 160ms var(--ease);
 }
 
@@ -1821,22 +1823,20 @@ p {
 /* ---------- Бейдж API: маленькое окно терминала ---------- */
 .site-nav a.nav-api {
   display: inline-flex;
-  align-items: center;
-  gap: 9px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
   align-self: center;
-  min-height: 38px;
-  padding: 0 11px;
+  width: 70px;
+  min-height: 44px;
+  padding: 6px 9px;
   border: 1px solid #17361f;
   border-radius: 9px;
   background: #08150e;
   box-shadow:
     inset 0 1px 0 rgba(90, 240, 160, 0.09),
     0 1px 2px rgba(11, 31, 58, 0.1);
-  color: #45e08a;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
   transition:
     transform 180ms var(--ease),
     border-color 180ms var(--ease),
@@ -1847,46 +1847,57 @@ p {
 .site-nav a.nav-api:focus-visible {
   transform: translateY(-1px);
   border-color: #2f7a4d;
-  color: #6bf0a9;
   box-shadow: 0 8px 20px -10px rgba(24, 160, 90, 0.65);
 }
 
 .site-nav a.nav-api.is-active {
   border-color: #2f7a4d;
-  color: #6bf0a9;
-  font-weight: 600;
 }
 
 .site-nav a.nav-api.is-active::after {
   display: none;
 }
 
-.nav-api-dots {
-  display: inline-flex;
+.nav-api-bar {
+  display: flex;
   gap: 3px;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(69, 224, 138, 0.16);
+  align-self: stretch;
 }
 
-.nav-api-dots i {
-  width: 5px;
-  height: 5px;
+.nav-api-bar i {
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: #24402d;
 }
 
-.nav-api-dots i:first-child {
-  background: rgba(224, 87, 77, 0.75);
+.nav-api-bar i:first-child {
+  background: rgba(224, 87, 77, 0.8);
 }
 
-.nav-api-dots i:nth-child(2) {
-  background: rgba(224, 178, 74, 0.75);
+.nav-api-bar i:nth-child(2) {
+  background: rgba(224, 178, 74, 0.8);
 }
 
-.nav-api-dots i:nth-child(3) {
-  background: rgba(69, 224, 138, 0.75);
+.nav-api-bar i:nth-child(3) {
+  background: rgba(69, 224, 138, 0.8);
 }
 
 .nav-api-label {
+  color: #45e08a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.site-nav a.nav-api:hover .nav-api-label,
+.site-nav a.nav-api:focus-visible .nav-api-label {
+  color: #6bf0a9;
 }
 
 .nav-api-caret {
@@ -1906,6 +1917,27 @@ p {
   50%,
   100% {
     opacity: 0;
+  }
+}
+
+/* Шапка не должна переносить пункты меню: между 960 и 1360 px места мало,
+   поэтому сначала ужимаем отступы, потом прячем текстовый логотип. */
+@media (max-width: 1360px) {
+  .site-nav {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .site-nav {
+    gap: 12px;
+    margin-left: 6px;
+    font-size: 13px;
+  }
+
+  .site-header .brand-divider,
+  .site-header .brand-text {
+    display: none;
   }
 }
 
