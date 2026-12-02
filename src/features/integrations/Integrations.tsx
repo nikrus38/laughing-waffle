@@ -140,9 +140,9 @@ const Integrations: React.FC = () => {
     const input = {
       inTelegram: Boolean(webApp?.initData),
       standalone,
-      // Включаются, когда на стенде появятся бот и SMTP.
-      botReady: false,
-      mailReady: false,
+      botReady: Boolean(channelState?.telegram.configured),
+      mailReady: Boolean(channelState?.email.configured),
+      telegramLinked: Boolean(channelState?.telegram.linked),
     };
 
     return {
