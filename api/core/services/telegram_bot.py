@@ -19,6 +19,9 @@ from accounts.models import User
 
 API_URL = "https://api.telegram.org/bot{token}/{method}"
 
+# Имя бота кэшируем в процессе: getMe дёргаем один раз, настройки не мутируем.
+_USERNAME_CACHE = ""
+
 WELCOME = (
     "Готово, {name}. Аккаунт привязан к ФинТвину.\n\n"
     "Теперь сюда будут приходить уведомления о задачах, начислениях FinCoin "
@@ -74,15 +77,19 @@ def _call(method: str, payload: dict | None = None, timeout: int = 10):
 
 
 def bot_username() -> str:
-    """Имя бота для deep-link. Спрашиваем у Telegram и запоминаем в настройках."""
+    """Имя бота для deep-link. Спрашиваем у Telegram один раз и кэшируем."""
+    global _USERNAME_CACHE
+
     if settings.TELEGRAM_BOT_USERNAME:
         return settings.TELEGRAM_BOT_USERNAME.lstrip("@")
+    if _USERNAME_CACHE:
+        return _USERNAME_CACHE
 
     me = _call("getMe")
     username = (me or {}).get("username", "")
     if not username:
         raise TelegramError("У бота нет username — deep-link невозможен.")
-    settings.TELEGRAM_BOT_USERNAME = username
+    _USERNAME_CACHE = username
     return username
 
 
