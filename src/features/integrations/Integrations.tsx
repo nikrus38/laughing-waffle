@@ -255,7 +255,7 @@ const Integrations: React.FC = () => {
                     type="button"
                     onClick={connectTelegram}
                     disabled={busy === 'telegram'}
-                    className="inline-flex min-h-[36px] items-center rounded-lg bg-[color:var(--brand)] px-3 text-[11px] font-semibold text-white transition-opacity disabled:opacity-60"
+                    className="inline-flex min-h-[44px] items-center rounded-lg bg-[color:var(--brand)] px-3 text-[11px] font-semibold text-white transition-opacity disabled:opacity-60"
                   >
                     {channelState.telegram.linked ? 'Перепривязать' : 'Подключить Telegram'}
                   </button>
@@ -264,7 +264,7 @@ const Integrations: React.FC = () => {
                       type="button"
                       onClick={unlinkTelegram}
                       disabled={busy === 'telegram'}
-                      className="inline-flex min-h-[36px] items-center text-[11px] font-medium text-slate-500 underline underline-offset-4"
+                      className="inline-flex min-h-[44px] items-center text-[11px] font-medium text-slate-500 underline underline-offset-4"
                     >
                       Отвязать
                     </button>
@@ -275,7 +275,7 @@ const Integrations: React.FC = () => {
               {channel.id === 'telegram' && !channelState?.telegram.configured && (
                 <a
                   href={channel.href}
-                  className="mt-2 inline-flex min-h-[36px] items-center text-[11px] font-medium text-slate-500 underline-offset-4 transition-colors hover:text-[color:var(--brand)] hover:underline"
+                  className="mt-2 inline-flex min-h-[44px] items-center text-[11px] font-medium text-slate-500 underline-offset-4 transition-colors hover:text-[color:var(--brand)] hover:underline"
                 >
                   Как подключить
                 </a>
@@ -286,7 +286,7 @@ const Integrations: React.FC = () => {
                   type="button"
                   onClick={sendTestEmail}
                   disabled={busy === 'email'}
-                  className="mt-2 inline-flex min-h-[36px] items-center rounded-lg border border-slate-300 px-3 text-[11px] font-semibold text-slate-600 transition-colors hover:border-[color:var(--brand)] hover:text-[color:var(--brand)] disabled:opacity-60"
+                  className="mt-2 inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 px-3 text-[11px] font-semibold text-slate-600 transition-colors hover:border-[color:var(--brand)] hover:text-[color:var(--brand)] disabled:opacity-60"
                 >
                   Отправить тестовое письмо
                 </button>
@@ -295,7 +295,7 @@ const Integrations: React.FC = () => {
               {(channel.id === 'pwa' || (channel.id === 'email' && !channelState?.email.configured)) && (
                 <a
                   href={channel.href}
-                  className="mt-2 inline-flex min-h-[36px] items-center text-[11px] font-medium text-slate-500 underline-offset-4 transition-colors hover:text-[color:var(--brand)] hover:underline"
+                  className="mt-2 inline-flex min-h-[44px] items-center text-[11px] font-medium text-slate-500 underline-offset-4 transition-colors hover:text-[color:var(--brand)] hover:underline"
                 >
                   {channel.action}
                 </a>

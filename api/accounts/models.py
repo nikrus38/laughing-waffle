@@ -23,6 +23,7 @@ class User(AbstractUser):
     telegram_link_code = models.CharField(
         "Код привязки", max_length=32, blank=True, db_index=True
     )
+    telegram_link_at = models.DateTimeField("Код выдан", null=True, blank=True)
     telegram_linked_at = models.DateTimeField("Привязан", null=True, blank=True)
 
     class Meta:

@@ -1,6 +1,7 @@
 """Интеграции: привязка Telegram, тест почты и статус каналов."""
 from __future__ import annotations
 
+import hmac
 import json
 import logging
 
@@ -70,7 +71,14 @@ def telegram_unlink(request):
 @permission_classes([IsAuthenticated])
 def email_test(request):
     """Проверка SMTP: отправляет короткое письмо и возвращает честный результат."""
-    recipient = str(request.data.get("to") or "").strip()
+    requested = str(request.data.get("to") or "").strip()
+    if requested and not request.user.is_staff:
+        return Response(
+            {"detail": "???? ????? ????? ??????? ?????? ?????????????."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    recipient = requested
     own_email = (request.user.email or "").strip()
     if not recipient and "@" in own_email and not own_email.endswith(".invalid"):
         recipient = own_email
@@ -105,7 +113,11 @@ def telegram_webhook(request, secret: str):
     expected = settings.TELEGRAM_WEBHOOK_SECRET
     header = request.headers.get("X-Telegram-Bot-Api-Secret-Token", "")
 
-    if not expected or secret != expected or header != expected:
+    if (
+        not expected
+        or not hmac.compare_digest(secret, expected)
+        or not hmac.compare_digest(header, expected)
+    ):
         return JsonResponse({"ok": False, "detail": "forbidden"}, status=403)
 
     try:

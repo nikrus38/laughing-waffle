@@ -60,6 +60,9 @@ def reviews_page(request: HttpRequest) -> HttpResponse:
     """?????? ??????: ?????? ? ????? ??? ???????????."""
     from core.services import reviews as review_service
 
+    forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    client_ip = forwarded.split(",")[0].strip() or request.META.get("REMOTE_ADDR", "")
+
     form = {"name": "", "role": "", "rating": "", "text": ""}
     error = ""
     status = 200
@@ -77,7 +80,7 @@ def reviews_page(request: HttpRequest) -> HttpResponse:
                 role=form["role"],
                 rating=form["rating"],
                 text=form["text"],
-                ip_hash=review_service.hash_ip(request),
+                ip_hash=review_service.hash_ip(client_ip),
                 honeypot=request.POST.get("website", ""),
             )
         except review_service.RateLimited as exc:

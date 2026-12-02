@@ -33,12 +33,10 @@ class RateLimited(ReviewError):
     """Слишком много отзывов с одного адреса за сутки."""
 
 
-def hash_ip(request) -> str:
+def hash_ip(ip: str) -> str:
     """Хэш адреса вместо самого адреса: для лимита хватает, для слежки — нет."""
-    forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    ip = forwarded.split(",")[0].strip() or request.META.get("REMOTE_ADDR", "") or "unknown"
     salt = settings.SECRET_KEY[:16]
-    return hashlib.sha256(f"{salt}:{ip}".encode("utf-8")).hexdigest()
+    return hashlib.sha256(f"{salt}:{ip or 'unknown'}".encode("utf-8")).hexdigest()
 
 
 def _clean(value: str, limit: int) -> str:

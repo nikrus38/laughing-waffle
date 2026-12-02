@@ -10,6 +10,8 @@ import secrets
 import urllib.error
 import urllib.request
 
+from datetime import timedelta
+
 from django.conf import settings
 from django.utils import timezone
 
@@ -115,7 +117,8 @@ def create_link(user: User) -> str:
     """Одноразовый код и deep-link для привязки аккаунта."""
     code = secrets.token_urlsafe(16).replace("-", "").replace("_", "")[:20]
     user.telegram_link_code = code
-    user.save(update_fields=["telegram_link_code"])
+    user.telegram_link_at = timezone.now()
+    user.save(update_fields=["telegram_link_code", "telegram_link_at"])
     return code
 
 
@@ -128,12 +131,14 @@ def unlink(user: User) -> None:
     user.telegram_username = ""
     user.telegram_link_code = ""
     user.telegram_linked_at = None
+    user.telegram_link_at = None
     user.save(
         update_fields=[
             "telegram_id",
             "telegram_username",
             "telegram_link_code",
             "telegram_linked_at",
+            "telegram_link_at",
         ]
     )
 
@@ -164,6 +169,16 @@ def handle_update(update: dict) -> dict:
         send_message(chat_id, EXPIRED)
         return {"ok": True, "action": "expired"}
 
+    # ?????? ????? ???????????? ?????: ?????? ??? ?? ?????? ??????????? ???????.
+    issued_at = user.telegram_link_at or user.date_joined
+    ttl = timedelta(hours=settings.TELEGRAM_LINK_TTL_HOURS)
+    if timezone.now() - issued_at > ttl:
+        user.telegram_link_code = ""
+        user.telegram_link_at = None
+        user.save(update_fields=["telegram_link_code", "telegram_link_at"])
+        send_message(chat_id, EXPIRED)
+        return {"ok": True, "action": "expired"}
+
     # Один чат — один аккаунт: снимаем привязку с прежнего владельца.
     User.objects.filter(telegram_id=chat_id).exclude(pk=user.pk).update(
         telegram_id=None, telegram_username="", telegram_linked_at=None
@@ -173,12 +188,14 @@ def handle_update(update: dict) -> dict:
     user.telegram_username = (sender.get("username") or "")[:64]
     user.telegram_linked_at = timezone.now()
     user.telegram_link_code = ""
+    user.telegram_link_at = None
     user.save(
         update_fields=[
             "telegram_id",
             "telegram_username",
             "telegram_linked_at",
             "telegram_link_code",
+            "telegram_link_at",
         ]
     )
 
