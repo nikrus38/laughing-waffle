@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import assistant_views, consent_views, partner_views, views
+from . import assistant_views, consent_views, integration_views, partner_views, views
 
 urlpatterns = [
     path("auth/register/", views.register, name="api-register"),
@@ -24,6 +24,19 @@ urlpatterns = [
     path("status/", views.service_status, name="api-status"),
     path("assistant/", assistant_views.chat, name="api-assistant"),
     path("consent/", consent_views.consent, name="api-consent"),
+    path("integrations/", integration_views.integrations_status, name="api-integrations"),
+    path("integrations/telegram/", integration_views.telegram_link, name="api-telegram-link"),
+    path(
+        "integrations/telegram/unlink/",
+        integration_views.telegram_unlink,
+        name="api-telegram-unlink",
+    ),
+    path("integrations/email/test/", integration_views.email_test, name="api-email-test"),
+    path(
+        "telegram/webhook/<str:secret>/",
+        integration_views.telegram_webhook,
+        name="api-telegram-webhook",
+    ),
     path("partner/overview/", partner_views.overview, name="api-partner-overview"),
     path("partner/tasks/", partner_views.tasks, name="api-partner-tasks"),
     path("partner/tasks/<str:code>/", partner_views.task_detail, name="api-partner-task"),

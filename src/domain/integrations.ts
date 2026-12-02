@@ -11,6 +11,8 @@ export interface ChannelInput {
   /** Готовность серверной части: бот и почта. */
   botReady: boolean;
   mailReady: boolean;
+  /** Аккаунт уже привязан к боту. */
+  telegramLinked?: boolean;
 }
 
 export type ChannelState = 'active' | 'available' | 'setup';
@@ -22,6 +24,13 @@ export interface ChannelStatus {
 }
 
 export function telegramStatus(input: ChannelInput): ChannelStatus {
+  if (input.telegramLinked) {
+    return {
+      state: 'active',
+      label: '?????????',
+      hint: '??????????? ? ??????? ? FinCoin ???????? ? Telegram.',
+    };
+  }
   if (input.botReady) {
     return {
       state: 'available',

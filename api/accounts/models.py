@@ -17,6 +17,14 @@ class User(AbstractUser):
     organization = models.CharField("Организация партнёра", max_length=120, blank=True)
     position = models.CharField("Должность партнёра", max_length=120, blank=True)
 
+    # Привязка Telegram: id чата и одноразовый код из deep-link /start <code>.
+    telegram_id = models.BigIntegerField("Telegram id", null=True, blank=True, unique=True)
+    telegram_username = models.CharField("Telegram username", max_length=64, blank=True)
+    telegram_link_code = models.CharField(
+        "Код привязки", max_length=32, blank=True, db_index=True
+    )
+    telegram_linked_at = models.DateTimeField("Привязан", null=True, blank=True)
+
     class Meta:
         verbose_name = "Пользователь"
         verbose_name_plural = "Пользователи"

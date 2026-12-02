@@ -10,6 +10,11 @@ import {
 import { emailStatus, pwaStatus, telegramStatus, type ChannelStatus } from '../../domain/integrations';
 import { api } from '../../shared/api/client';
 
+interface ChannelStatePayload {
+  telegram: { configured: boolean; linked: boolean; username: string; linkedAt: string | null };
+  email: { configured: boolean; backend: string; from: string; host: string; port: number };
+}
+
 interface ConsentPayload {
   accepted: boolean;
   acceptedAt: string | null;
@@ -41,6 +46,9 @@ const Integrations: React.FC = () => {
   const [checked, setChecked] = useState(false);
   const [saving, setSaving] = useState(false);
   const [consentError, setConsentError] = useState<string | null>(null);
+  const [channelState, setChannelState] = useState<ChannelStatePayload | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -58,6 +66,53 @@ const Integrations: React.FC = () => {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    api
+      .get<ChannelStatePayload>('/api/integrations/')
+      .then(setChannelState)
+      .catch(() => setChannelState(null));
+  }, []);
+
+  const connectTelegram = async () => {
+    setBusy('telegram');
+    setNotice(null);
+    try {
+      const data = await api.post<{ url: string }>('/api/integrations/telegram/');
+      window.open(data.url, '_blank', 'noopener');
+      setNotice('??????? Telegram. ??????? ??????? ? ???? ? ????? ? ??????? ?????????? ???.');
+    } catch {
+      setNotice('?? ??????? ???????? ??????: ?????????, ??? ????? ???? ????? ?? ???????.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const unlinkTelegram = async () => {
+    setBusy('telegram');
+    try {
+      const data = await api.post<ChannelStatePayload['telegram']>('/api/integrations/telegram/unlink/');
+      setChannelState((current) => (current ? { ...current, telegram: data } : current));
+      setNotice('Telegram ???????. ??????????? ?????? ?? ????????.');
+    } catch {
+      setNotice('?? ??????? ???????? Telegram.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const sendTestEmail = async () => {
+    setBusy('email');
+    setNotice(null);
+    try {
+      const data = await api.post<{ to: string }>('/api/integrations/email/test/');
+      setNotice(`?????? ?????????? ?? ${data.to}. ????????? ???????? ? ????? ??????.`);
+    } catch {
+      setNotice('????? ?? ???????????: SMTP ???????? ???????. ??????????? ? ? ????? ???????.');
+    } finally {
+      setBusy(null);
+    }
+  };
 
   const confirmConsent = async () => {
     setSaving(true);
@@ -95,7 +150,7 @@ const Integrations: React.FC = () => {
       email: emailStatus(input),
       pwa: pwaStatus(input),
     };
-  }, []);
+  }, [channelState]);
 
   const channels = [
     {
@@ -133,6 +188,12 @@ const Integrations: React.FC = () => {
           Сейчас работает только часть каналов — ниже честные статусы.
         </p>
       </header>
+
+      {notice && (
+        <p className="mb-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11.5px] text-slate-600">
+          {notice}
+        </p>
+      )}
 
       {!consent.loading && consent.accepted && (
         <p className="mb-3 flex flex-wrap items-center gap-1 text-[10.5px] text-slate-500">
@@ -188,12 +249,57 @@ const Integrations: React.FC = () => {
                 {channel.status.hint}
               </p>
 
-              <a
-                href={channel.href}
-                className="mt-2 inline-flex min-h-[36px] items-center text-[11px] font-medium text-slate-500 underline-offset-4 transition-colors hover:text-[color:var(--brand)] hover:underline"
-              >
-                {channel.action}
-              </a>
+              {channel.id === 'telegram' && channelState?.telegram.configured && (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={connectTelegram}
+                    disabled={busy === 'telegram'}
+                    className="inline-flex min-h-[36px] items-center rounded-lg bg-[color:var(--brand)] px-3 text-[11px] font-semibold text-white transition-opacity disabled:opacity-60"
+                  >
+                    {channelState.telegram.linked ? 'Перепривязать' : 'Подключить Telegram'}
+                  </button>
+                  {channelState.telegram.linked && (
+                    <button
+                      type="button"
+                      onClick={unlinkTelegram}
+                      disabled={busy === 'telegram'}
+                      className="inline-flex min-h-[36px] items-center text-[11px] font-medium text-slate-500 underline underline-offset-4"
+                    >
+                      Отвязать
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {channel.id === 'telegram' && !channelState?.telegram.configured && (
+                <a
+                  href={channel.href}
+                  className="mt-2 inline-flex min-h-[36px] items-center text-[11px] font-medium text-slate-500 underline-offset-4 transition-colors hover:text-[color:var(--brand)] hover:underline"
+                >
+                  Как подключить
+                </a>
+              )}
+
+              {channel.id === 'email' && channelState?.email.configured && (
+                <button
+                  type="button"
+                  onClick={sendTestEmail}
+                  disabled={busy === 'email'}
+                  className="mt-2 inline-flex min-h-[36px] items-center rounded-lg border border-slate-300 px-3 text-[11px] font-semibold text-slate-600 transition-colors hover:border-[color:var(--brand)] hover:text-[color:var(--brand)] disabled:opacity-60"
+                >
+                  Отправить тестовое письмо
+                </button>
+              )}
+
+              {(channel.id === 'pwa' || (channel.id === 'email' && !channelState?.email.configured)) && (
+                <a
+                  href={channel.href}
+                  className="mt-2 inline-flex min-h-[36px] items-center text-[11px] font-medium text-slate-500 underline-offset-4 transition-colors hover:text-[color:var(--brand)] hover:underline"
+                >
+                  {channel.action}
+                </a>
+              )}
             </section>
           );
         })}

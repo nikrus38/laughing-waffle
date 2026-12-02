@@ -31,6 +31,9 @@ services:
       SEED_DEMO: ${SEED_DEMO:-1}
     volumes:
       - static:/srv/static
+    extra_hosts:
+      # Postfix живёт на хосте: из контейнера он виден как host.docker.internal
+      - "host.docker.internal:host-gateway"
     depends_on:
       db:
         condition: service_healthy

@@ -145,6 +145,28 @@ PWA_THEME_COLOR = "#233e76"
 PWA_BACKGROUND_COLOR = "#f5f7fa"
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_BOT_USERNAME = os.environ.get("TELEGRAM_BOT_USERNAME", "")
+TELEGRAM_WEBHOOK_SECRET = os.environ.get("TELEGRAM_WEBHOOK_SECRET", "")
+TELEGRAM_LINK_TTL_HOURS = int(os.environ.get("TELEGRAM_LINK_TTL_HOURS", "24"))
+
+# ?????: ?? ????????? ????? ?????? ? ???????, ? production ? ?? SMTP.
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
+)
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "25"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "0") == "1"
+EMAIL_USE_SSL = os.environ.get("EMAIL_USE_SSL", "0") == "1"
+EMAIL_TIMEOUT = int(os.environ.get("EMAIL_TIMEOUT", "10"))
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL", "??????? <notifications@finunitwini.duckdns.org>"
+)
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+EMAIL_NOTIFICATIONS_TO = os.environ.get(
+    "EMAIL_NOTIFICATIONS_TO", "notifications@finunitwini.duckdns.org"
+)
 
 LOGGING = {
     "version": 1,
