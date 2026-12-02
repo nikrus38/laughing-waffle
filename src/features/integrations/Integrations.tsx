@@ -329,9 +329,9 @@ const Integrations: React.FC = () => {
         </ul>
 
         <p className="mt-4 border-t border-slate-100 pt-3 text-[10.5px] leading-snug text-slate-500">
-          Привязка появится, когда на стенде будут токен бота и SMTP. До этого адрес почты не
-          сохраняем и данные Telegram не читаем — собирать контакты, по которым ничего не
-          отправляется, нечестно.
+          Telegram привязывается одноразовой ссылкой на бота, письма уходят с адреса
+          notifications@finunitwini.duckdns.org. Пароль и токен на клиент не попадают,
+          а данные Telegram мы не читаем: сохраняется только id чата для уведомлений.
         </p>
       </section>
 
