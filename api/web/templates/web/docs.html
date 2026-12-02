@@ -1,14 +1,13 @@
-{% extends "web/base_site.html" %}
+{% extends "web/base_dev.html" %}
 {% load static %}
 {% block title %}API — документация ФинТвин{% endblock %}
 {% block description %}Справочник API «ФинТвин»: аутентификация, эндпоинты консоли, реестр FinCoin, этические правила и коды ошибок.{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'web/api.css' %}?v=5" />{% endblock %}
 
 {% block page %}
 <div class="container breadcrumbs">
-  <a href="/">Главная</a>
+  <a href="/developers/">Разработчикам</a>
   <span aria-hidden="true">/</span>
-  <span>API</span>
+  <span>Справочник API</span>
 </div>
 
 <div class="docs-shell">
@@ -346,7 +345,7 @@ Content-Type: application/json
         <li><strong>Версия контракта v1</strong> от 27 ноября 2026. Идентификаторы задач, модулей и ценностей стабильны.</li>
         <li><strong>Mock-данные.</strong> Любая вымышленная сущность содержит <code>isMock: true</code>; цифры 34,7% и 55% — единственные реальные показатели.</li>
         <li><strong>Ценности.</strong> Официальные формулировки не переданы, поэтому поле <code>text</code> равно <code>null</code> и интерфейс показывает «текст уточняется».</li>
-        <li><strong>Доступность.</strong> Живой статус, uptime за 30 дней и инциденты — на странице <a href="/status/">/status/</a> и в <a href="/api/status/">/api/status/</a>.</li>
+        <li><strong>Доступность.</strong> Живой статус, uptime за 30 дней и инциденты — на странице <a href="/developers/status/">/developers/status/</a> и в <a href="/api/status/">/api/status/</a>.</li>
       </ul>
 
       <p class="docs-lead" style="margin-top: 18px">

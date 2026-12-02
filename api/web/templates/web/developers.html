@@ -1,0 +1,137 @@
+{% extends "web/base_dev.html" %}
+{% block title %}API ФинТвина — для разработчиков{% endblock %}
+{% block description %}Отдельный сайт API «ФинТвин»: справочник эндпоинтов, статус платформы, лимиты и быстрый старт.{% endblock %}
+
+{% block page %}
+<section class="dev-hero">
+  <div class="dev-container dev-hero-grid">
+    <div class="dev-hero-copy">
+      <p class="dev-kicker">
+        <span class="dev-dot {% if status.overall == 'operational' %}is-ok{% else %}is-down{% endif %}" aria-hidden="true"></span>
+        {{ status.overallLabel }} · uptime {% if status.uptime.uptime %}{{ status.uptime.uptime|floatformat:2 }}%{% else %}—{% endif %}
+      </p>
+      <h1>API, которое можно потрогать</h1>
+      <p class="dev-lead">
+        Один JSON-контракт для консоли, сайта и проверок. Правила считает сервер:
+        матчинг, реестр FinCoin, лимиты и этический фильтр.
+      </p>
+      <div class="dev-actions">
+        <a class="dev-btn dev-btn-primary" href="/developers/docs/">Открыть справочник</a>
+        <a class="dev-btn" href="/developers/status/">Статус платформы</a>
+      </div>
+    </div>
+
+    <div class="dev-terminal" aria-label="Пример запроса к API">
+      <div class="dev-terminal-bar">
+        <span class="dev-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="dev-terminal-title">api — bash</span>
+      </div>
+      <pre class="dev-terminal-body"><code><span class="dev-prompt">$</span> BASE=https://finunitwini.duckdns.org
+<span class="dev-prompt">$</span> curl -c cookies.txt $BASE/api/csrf/
+<span class="dev-ok">HTTP/1.1 200 OK</span>
+{"ok": true}
+
+<span class="dev-prompt">$</span> curl -b cookies.txt $BASE/api/bootstrap/
+<span class="dev-ok">HTTP/1.1 200 OK</span>
+{
+  "mode": "server",
+  "balance": 280,
+  "tasks": [ … ],
+  "ledger": [ … ]
+}
+
+<span class="dev-prompt">$</span> <span class="dev-caret" aria-hidden="true">_</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="dev-band">
+  <div class="dev-container dev-stats">
+    <div class="dev-stat">
+      <span class="dev-stat-value">{{ endpoint_count }}</span>
+      <span class="dev-stat-label">эндпоинтов</span>
+    </div>
+    <div class="dev-stat">
+      <span class="dev-stat-value">{% if status.uptime.uptime %}{{ status.uptime.uptime|floatformat:2 }}%{% else %}—{% endif %}</span>
+      <span class="dev-stat-label">uptime за 30 дней</span>
+    </div>
+    <div class="dev-stat">
+      <span class="dev-stat-value">{% if status.uptime.avgLatencyMs %}{{ status.uptime.avgLatencyMs }} мс{% else %}—{% endif %}</span>
+      <span class="dev-stat-label">средний ответ API</span>
+    </div>
+    <div class="dev-stat">
+      <span class="dev-stat-value tnum">{{ status.uptime.checks }}</span>
+      <span class="dev-stat-label">проверок за 30 дней</span>
+    </div>
+  </div>
+</section>
+
+<section class="dev-section">
+  <div class="dev-container dev-split">
+    <div>
+      <h2>Три шага</h2>
+      <ol class="dev-steps">
+        <li><strong>Получите CSRF-cookie</strong> — без него POST не пройдёт.</li>
+        <li><strong>Войдите</strong> демо-студентом или партнёром — сессия в cookie.</li>
+        <li><strong>Забирайте данные</strong> одним <code>GET /api/bootstrap/</code>.</li>
+      </ol>
+      <p class="dev-note">
+        Полный справочник с примерами — в разделе API. Там же коды ошибок,
+        лимиты FinCoin и объекты ответа.
+      </p>
+    </div>
+    <div class="dev-terminal dev-terminal-small" aria-label="Быстрый старт">
+      <div class="dev-terminal-bar">
+        <span class="dev-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="dev-terminal-title">quickstart.sh</span>
+      </div>
+      <pre class="dev-terminal-body"><code><span class="dev-comment"># 1. cookie и вход</span>
+BASE=https://finunitwini.duckdns.org
+curl -c cookies.txt $BASE/api/csrf/
+curl -c cookies.txt -b cookies.txt $BASE/demo-login/
+
+<span class="dev-comment"># 2. всё для консоли</span>
+curl -b cookies.txt $BASE/api/bootstrap/</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="dev-section dev-section-alt">
+  <div class="dev-container">
+    <div class="dev-section-head">
+      <h2>Эндпоинты</h2>
+      <a class="dev-more" href="/developers/docs/">Все {{ endpoint_count }} в справочнике</a>
+    </div>
+
+    <ul class="dev-endpoints">
+      {% for item in endpoints %}
+      <li>
+        <span class="dev-method dev-method-{{ item.method|lower }}">{{ item.method }}</span>
+        <code class="dev-path">{{ item.path }}</code>
+        <span class="dev-endpoint-title">{{ item.title }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="dev-section">
+  <div class="dev-container dev-cards">
+    <a class="dev-card" href="/developers/docs/">
+      <span class="dev-card-label">Справочник</span>
+      <strong>Эндпоинты, параметры, ошибки</strong>
+      <span class="dev-card-meta">{{ endpoint_count }} методов · примеры запросов</span>
+    </a>
+    <a class="dev-card" href="/developers/status/">
+      <span class="dev-card-label">Статус</span>
+      <strong>Живые проверки и история</strong>
+      <span class="dev-card-meta">uptime 30 дней · инциденты</span>
+    </a>
+    <a class="dev-card" href="/developers/docs/#limits">
+      <span class="dev-card-label">Лимиты</span>
+      <strong>FinCoin и дневные правила</strong>
+      <span class="dev-card-meta">суммы · лимиты · основания</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

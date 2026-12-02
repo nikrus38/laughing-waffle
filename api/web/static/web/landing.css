@@ -1818,9 +1818,108 @@ p {
   color: var(--ink-muted);
 }
 
+/* ---------- Бейдж API: маленькое окно терминала ---------- */
+.site-nav a.nav-api {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: center;
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid #17361f;
+  border-radius: 9px;
+  background: #08150e;
+  box-shadow:
+    inset 0 1px 0 rgba(90, 240, 160, 0.09),
+    0 1px 2px rgba(11, 31, 58, 0.1);
+  color: #45e08a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    transform 180ms var(--ease),
+    border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.site-nav a.nav-api:hover,
+.site-nav a.nav-api:focus-visible {
+  transform: translateY(-1px);
+  border-color: #2f7a4d;
+  color: #6bf0a9;
+  box-shadow: 0 8px 20px -10px rgba(24, 160, 90, 0.65);
+}
+
+.site-nav a.nav-api.is-active {
+  border-color: #2f7a4d;
+  color: #6bf0a9;
+  font-weight: 600;
+}
+
+.site-nav a.nav-api.is-active::after {
+  display: none;
+}
+
+.nav-api-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.nav-api-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #24402d;
+}
+
+.nav-api-dots i:first-child {
+  background: rgba(224, 87, 77, 0.75);
+}
+
+.nav-api-dots i:nth-child(2) {
+  background: rgba(224, 178, 74, 0.75);
+}
+
+.nav-api-dots i:nth-child(3) {
+  background: rgba(69, 224, 138, 0.75);
+}
+
+.nav-api-label {
+  line-height: 1;
+}
+
+.nav-api-caret {
+  color: #6bf0a9;
+}
+
+.site-nav a.nav-api:hover .nav-api-caret,
+.site-nav a.nav-api:focus-visible .nav-api-caret {
+  animation: nav-api-blink 1.05s steps(1) infinite;
+}
+
+@keyframes nav-api-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .app-frame {
     transition: none;
+  }
+
+  .site-nav a.nav-api {
+    transition: none;
+  }
+
+  .site-nav a.nav-api:hover .nav-api-caret,
+  .site-nav a.nav-api:focus-visible .nav-api-caret {
+    animation: none;
   }
 }

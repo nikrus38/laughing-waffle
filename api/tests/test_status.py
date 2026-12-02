@@ -44,7 +44,7 @@ def test_status_endpoint_records_and_throttles_samples(client, catalog):
 
 @pytest.mark.django_db
 def test_status_page_marks_days_without_data(client, catalog):
-    response = client.get("/status/")
+    response = client.get("/developers/status/")
     assert response.status_code == 200
 
     html = response.content.decode()
@@ -61,13 +61,13 @@ def test_status_page_shows_incidents(client, catalog):
         severity=Incident.Severity.DEGRADED,
         component="web",
     )
-    response = client.get("/status/")
+    response = client.get("/developers/status/")
     assert "Перезапуск контейнера web" in response.content.decode()
 
 
 @pytest.mark.django_db
 def test_docs_page_lists_every_endpoint(client, catalog):
-    response = client.get("/docs/")
+    response = client.get("/developers/docs/")
     assert response.status_code == 200
 
     html = response.content.decode()
@@ -79,7 +79,7 @@ def test_docs_page_lists_every_endpoint(client, catalog):
 @pytest.mark.django_db
 def test_docs_navigation_matches_sections(client, catalog):
     """Оглавление не должно ссылаться на несуществующие разделы."""
-    html = client.get("/docs/").content.decode()
+    html = client.get("/developers/docs/").content.decode()
 
     for group in api_docs.DOC_NAV:
         for item in group["items"]:

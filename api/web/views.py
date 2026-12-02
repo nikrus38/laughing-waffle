@@ -73,6 +73,23 @@ def status_page(request: HttpRequest) -> HttpResponse:
     return render(request, "web/status.html", {"status": collect_status()})
 
 
+def developers(request: HttpRequest) -> HttpResponse:
+    """Отдельный сайт для разработчиков: обзор API, статус и быстрый старт."""
+    from core.monitoring import collect_status
+    from web import api_docs
+
+    status = collect_status(record=False)
+    return render(
+        request,
+        "web/developers.html",
+        {
+            "status": status,
+            "endpoints": api_docs.ENDPOINTS[:6],
+            "endpoint_count": api_docs.endpoint_count(),
+        },
+    )
+
+
 def docs_page(request: HttpRequest) -> HttpResponse:
     """Документация API в стиле справочника: навигация и карточки из api_docs."""
     from web import api_docs

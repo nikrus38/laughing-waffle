@@ -1,0 +1,51 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block body_class %}dev{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'web/api.css' %}?v=6" />
+<link rel="stylesheet" href="{% static 'web/dev.css' %}?v=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+  rel="stylesheet"
+/>
+{% endblock %}
+
+{% block content %}
+<header class="dev-header">
+  <div class="dev-container dev-header-inner">
+    <a class="dev-brand" href="/developers/" aria-label="API ФинТвина, на главную раздела">
+      <span class="dev-brand-mark" aria-hidden="true"></span>
+      <span class="dev-brand-text">ФинТвин<span class="dev-brand-sub">developers</span></span>
+    </a>
+
+    <nav class="dev-nav" aria-label="Разделы для разработчиков">
+      <a class="{% if request.path == '/developers/' %}is-active{% endif %}" href="/developers/">Обзор</a>
+      <a class="{% if request.path == '/developers/docs/' %}is-active{% endif %}" href="/developers/docs/">API</a>
+      <a class="{% if request.path == '/developers/status/' %}is-active{% endif %}" href="/developers/status/">Статус</a>
+      <a href="/">Основной сайт</a>
+    </nav>
+  </div>
+</header>
+
+<main class="dev-main">
+  {% block page %}{% endblock %}
+</main>
+
+<footer class="dev-footer">
+  <div class="dev-container dev-footer-inner">
+    <span>© 2026 ФинТвин · автор — Никита Карамуллин</span>
+    <span class="dev-footer-links">
+      <a href="/developers/docs/">Документация</a>
+      <a href="/developers/status/">Статус</a>
+      <a href="/humans.txt">humans.txt</a>
+    </span>
+  </div>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+{{ block.super }}
+{% block page_scripts %}{% endblock %}
+{% endblock %}
