@@ -1,0 +1,13 @@
+{% comment %}
+Звёзды для сводной оценки. Параметр score — число от 0 до 5.
+Округление вверх: 4,6 показывает пять звёзд, 4,2 — четыре.
+{% endcomment %}
+<span class="stars" aria-hidden="true">
+  {% for star in "12345" %}
+  <span class="star {% if forloop.counter <= score|add:0.5 %}is-on{% endif %}">
+    <svg viewBox="0 0 24 24" width="14" height="14">
+      <path d="M12 3.6l2.6 5.3 5.9.9-4.2 4.1 1 5.9-5.3-2.8-5.3 2.8 1-5.9L3.5 9.8l5.9-.9z" />
+    </svg>
+  </span>
+  {% endfor %}
+</span>

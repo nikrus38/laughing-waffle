@@ -56,6 +56,50 @@ def faq_page(request: HttpRequest) -> HttpResponse:
     return render(request, "web/faq.html")
 
 
+def reviews_page(request: HttpRequest) -> HttpResponse:
+    """?????? ??????: ?????? ? ????? ??? ???????????."""
+    from core.services import reviews as review_service
+
+    form = {"name": "", "role": "", "rating": "", "text": ""}
+    error = ""
+    status = 200
+
+    if request.method == "POST":
+        form = {
+            "name": request.POST.get("name", ""),
+            "role": request.POST.get("role", ""),
+            "rating": request.POST.get("rating", ""),
+            "text": request.POST.get("text", ""),
+        }
+        try:
+            review_service.submit_review(
+                name=form["name"],
+                role=form["role"],
+                rating=form["rating"],
+                text=form["text"],
+                ip_hash=review_service.hash_ip(request),
+                honeypot=request.POST.get("website", ""),
+            )
+        except review_service.RateLimited as exc:
+            error = str(exc)
+            status = 429
+        except review_service.ReviewError as exc:
+            error = str(exc)
+            status = 400
+        else:
+            return redirect(f"{reverse('reviews')}?sent=1#reviews")
+
+    context = {
+        "reviews": review_service.published_reviews()[:60],
+        "summary": review_service.review_summary(),
+        "form": form,
+        "error": error,
+        "sent": request.GET.get("sent") == "1",
+        "min_text": review_service.MIN_TEXT,
+    }
+    return render(request, "web/reviews.html", context, status=status)
+
+
 def consent_page(request: HttpRequest) -> HttpResponse:
     from core.consent import CONSENT_DATE, CONSENT_VERSION
 
@@ -261,6 +305,7 @@ def manifest(request: HttpRequest) -> JsonResponse:
             {"name": "Матч", "url": "/app/matcher"},
             {"name": "Кошелёк", "url": "/app/wallet"},
             {"name": "Этика", "url": "/app/ethics"},
+            {"name": "API для разработчиков", "url": "/developers/"},
         ],
     }
     response = JsonResponse(payload, json_dumps_params={"ensure_ascii": False})

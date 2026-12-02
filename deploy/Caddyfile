@@ -11,9 +11,16 @@
 		-Server
 	}
 
+	# Всё динамическое (страницы, API, service worker, манифест) перепроверяем
+	# на каждом заходе, чтобы после деплоя не показывалась старая шапка.
+	# Долгий кэш остаётся только у файлов с версией в запросе или хэшем в имени.
+	@dynamic not path /static/* /assets/*
+	header @dynamic Cache-Control "no-cache"
+
 	# Собранная Django-статика: отдаёт Caddy, не gunicorn
 	handle_path /static/* {
 		root * /srv/static
+		header Cache-Control "public, max-age=86400"
 		file_server
 	}
 

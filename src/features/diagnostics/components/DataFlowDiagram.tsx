@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ShieldCheckIcon } from '@heroicons/react/24/outline';
 
 interface FlowNode {
   id: string;
@@ -141,7 +142,9 @@ const DataFlowDiagram: React.FC = () => {
                         : { background: 'var(--brand-soft)', borderColor: 'transparent', color: 'var(--brand)' }
                     }
                   >
-                    {node.id === 'twin' || node.id === 'match' || node.id === 'predict' ? '🛡 ' : ''}
+                    {node.id === 'twin' || node.id === 'match' || node.id === 'predict' ? (
+                      <ShieldCheckIcon className="mr-1 inline-block h-3 w-3 align-[-2px]" aria-hidden="true" />
+                    ) : null}
                     {node.label}
                   </button>
                 );

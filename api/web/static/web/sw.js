@@ -1,6 +1,6 @@
 /* ФинТвин service worker: оболочка приложения, статика, офлайн-фолбэк.
    Данные API не кэшируем: реестр FinCoin и матчинг должны быть серверными. */
-const VERSION = 'fintwin-v2';
+const VERSION = 'fintwin-v3';
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const SHELL_URLS = [

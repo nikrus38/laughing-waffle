@@ -12,6 +12,7 @@ urlpatterns = [
     path("install/", views.install_page, name="install"),
     path("faq/", views.faq_page, name="faq"),
     path("consent/", views.consent_page, name="consent"),
+    path("reviews/", views.reviews_page, name="reviews"),
     path("developers/", views.developers, name="developers"),
     path("developers/docs/", views.docs_page, name="dev-docs"),
     path("developers/status/", views.status_page, name="dev-status"),

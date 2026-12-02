@@ -85,6 +85,35 @@ const PAGE_TITLES: Record<string, { title: string; hint: string }> = {
   '/partner/tasks/new': { title: 'Новая задача', hint: 'публикация запроса индустрии' },
 };
 
+/* Монета FinCoin: вектор вместо эмодзи — одинаково выглядит во всех системах. */
+const CoinMark: React.FC = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+    <circle cx="6" cy="6" r="5.1" fill="#e5b84b" stroke="#b5842a" strokeWidth="1" />
+    <circle cx="6" cy="6" r="2.4" fill="none" stroke="#b5842a" strokeWidth="1" opacity="0.6" />
+  </svg>
+);
+
+/* Мини-окно терминала: ведёт на отдельный сайт API в новой вкладке. */
+const ApiBadge: React.FC<{ className?: string }> = ({ className }) => (
+  <a
+    href="/developers/"
+    target="_blank"
+    rel="noopener"
+    className={['api-badge shrink-0', className].filter(Boolean).join(' ')}
+    aria-label="API для разработчиков: справочник, статус и лимиты"
+    title="API, документация и статус"
+  >
+    <span className="api-badge-bar" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+    </span>
+    <span className="api-badge-label" aria-hidden="true">
+      api<span className="api-badge-caret">_</span>
+    </span>
+  </a>
+);
+
 function loadPinned(role: string, catalog: TabConfig[]): string[] {
   try {
     const raw = window.localStorage.getItem(`${STORAGE}:${role}`);
@@ -216,11 +245,12 @@ const TopBar: React.FC = () => {
                   style={{ background: 'var(--gold-soft)', color: '#8a6209' }}
                   aria-label={`Баланс ${balance} FinCoin`}
                 >
-                  <span aria-hidden="true">🪙</span>
+                  <CoinMark />
                   {balance}
                   <span className="text-[10px] font-medium">FC</span>
                 </Link>
               )}
+              <ApiBadge />
             </div>
           </div>
         </div>
@@ -407,7 +437,7 @@ const TopBar: React.FC = () => {
                 className="tnum flex min-h-[30px] items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold"
                 style={{ background: 'var(--gold-soft)', color: '#8a6209' }}
               >
-                <span aria-hidden="true">🪙</span>
+                <CoinMark />
                 {balance}
                 <span className="text-[9px] font-medium opacity-80">FC</span>
               </Link>
@@ -421,6 +451,8 @@ const TopBar: React.FC = () => {
               На сайт
               <ArrowTopRightOnSquareIcon className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
+
+            <ApiBadge className="hidden sm:inline-flex" />
 
             <ProfileMenu
               align="right"

@@ -36,17 +36,118 @@ body.dev a {
   position: sticky;
   top: 0;
   z-index: 30;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
   border-bottom: 1px solid var(--border);
-  background: rgba(7, 15, 24, 0.88);
-  backdrop-filter: blur(10px);
+  background: rgba(7, 15, 24, 0.62);
+  backdrop-filter: blur(14px) saturate(140%);
 }
 
 .dev-header-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   min-height: 60px;
+}
+
+/* Полупрозрачный «баннер» за шапкой: два пятна света и бегущая сетка.
+   Анимируются только transform и opacity — без перерисовки текста. */
+.dev-aura {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dev-aura-glow {
+  position: absolute;
+  top: 50%;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+.dev-aura-glow-a {
+  left: 2%;
+  background: radial-gradient(circle, rgba(91, 228, 155, 0.34), transparent 70%);
+  animation: dev-aura-drift 19s ease-in-out infinite alternate;
+}
+
+.dev-aura-glow-b {
+  right: 0;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(77, 198, 197, 0.3), transparent 68%);
+  animation: dev-aura-drift 25s ease-in-out infinite alternate-reverse;
+}
+
+.dev-aura-grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + 40px);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(91, 228, 155, 0.08) 0 1px,
+    transparent 1px 40px
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  animation: dev-aura-slide 14s linear infinite;
+}
+
+@keyframes dev-aura-drift {
+  from {
+    transform: translate3d(-14%, -46%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(16%, -54%, 0) scale(1.18);
+  }
+}
+
+@keyframes dev-aura-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-40px, 0, 0);
+  }
+}
+
+/* Медленный «скан»: узкая полоса света проходит по шапке и гаснет. */
+.dev-aura-scan {
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: 0;
+  width: 240px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(120, 240, 176, 0.16),
+    rgba(120, 240, 176, 0.05),
+    transparent
+  );
+  transform: skewX(-16deg);
+  animation: dev-aura-scan 9s var(--ease) infinite;
+  will-change: transform;
+}
+
+@keyframes dev-aura-scan {
+  0% {
+    transform: translate3d(-280px, 0, 0) skewX(-16deg);
+  }
+  55%,
+  100% {
+    transform: translate3d(calc(100vw + 280px), 0, 0) skewX(-16deg);
+  }
 }
 
 .dev-brand {
@@ -841,7 +942,36 @@ body.dev a {
     padding: 0 18px;
   }
 
-  .dev-nav a:nth-child(4) {
+  /* На телефоне шапка складывается в две строки: бренд, под ним меню.
+     Меню прокручивается по горизонтали, поэтому «Основной сайт» остаётся доступен. */
+  .dev-header-inner {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    min-height: 0;
+    padding: 10px 0 0;
+  }
+
+  .dev-nav {
+    order: 2;
+    width: 100%;
+    gap: 16px;
+    padding: 0 0 9px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dev-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dev-nav a {
+    flex: 0 0 auto;
+    padding: 6px 0;
+  }
+
+  /* Полоски сетки на узком экране читаются как штрихкод — оставляем только свет. */
+  .dev-aura-grid {
     display: none;
   }
 
@@ -853,6 +983,12 @@ body.dev a {
 
 @media (prefers-reduced-motion: reduce) {
   .dev-caret {
+    animation: none;
+  }
+
+  .dev-aura-glow,
+  .dev-aura-grid,
+  .dev-aura-scan {
     animation: none;
   }
 

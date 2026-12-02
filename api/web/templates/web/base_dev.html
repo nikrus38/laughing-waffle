@@ -3,7 +3,7 @@
 {% block body_class %}dev{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{% static 'web/api.css' %}?v=6" />
-<link rel="stylesheet" href="{% static 'web/dev.css' %}?v=1" />
+<link rel="stylesheet" href="{% static 'web/dev.css' %}?v=4" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -14,6 +14,13 @@
 
 {% block content %}
 <header class="dev-header">
+  <div class="dev-aura" aria-hidden="true">
+    <span class="dev-aura-glow dev-aura-glow-a"></span>
+    <span class="dev-aura-glow dev-aura-glow-b"></span>
+    <span class="dev-aura-grid"></span>
+    <span class="dev-aura-scan"></span>
+  </div>
+
   <div class="dev-container dev-header-inner">
     <a class="dev-brand" href="/developers/" aria-label="API ФинТвина, на главную раздела">
       <span class="dev-brand-mark" aria-hidden="true"></span>

@@ -1,0 +1,239 @@
+{% extends "web/base_site.html" %}
+{% block title %}Отзывы — ФинТвин{% endblock %}
+{% block description %}Отзывы гостей о демонстрационной модели Университета 4.0. Оставить отзыв можно без регистрации.{% endblock %}
+
+{% block page %}
+<div class="container breadcrumbs">
+  <a href="/">Главная</a>
+  <span aria-hidden="true">/</span>
+  <span>Отзывы</span>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Голоса проекта</p>
+    <h1>Что говорят о ФинТвине</h1>
+    <p class="section-lead">
+      Здесь оставляют впечатления те, кто прошёл демо: студенты, преподаватели и гости.
+      Регистрация не нужна — достаточно написать пару строк.
+    </p>
+
+    <div class="review-summary-row">
+      {% if summary.total %}
+      <div class="review-summary">
+        <span class="review-average tnum">{{ summary.average }}</span>
+        <span class="review-summary-meta">
+          {% include "web/_stars.html" with score=summary.average only %}
+          <span class="review-count">
+            {{ summary.total }} {% if summary.total == 1 %}отзыв{% elif summary.total < 5 %}отзыва{% else %}отзывов{% endif %}
+          </span>
+        </span>
+      </div>
+      {% else %}
+      <p class="review-summary-empty">Пока ни одной оценки — ваша станет первой.</p>
+      {% endif %}
+
+      <a class="btn btn-primary" href="#leave">Оставить отзыв</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container" id="reviews">
+    {% if sent %}
+    <div class="review-flash" role="status">
+      Спасибо! Отзыв опубликован — он уже в списке ниже.
+    </div>
+    {% endif %}
+
+    {% if reviews %}
+    <ul class="review-grid">
+      {% for review in reviews %}
+      <li class="review-card">
+        <div class="review-head">
+          <span class="review-avatar" aria-hidden="true">
+            {% if review.name %}{{ review.name|slice:":1"|upper }}{% else %}Г{% endif %}
+          </span>
+          <div class="review-who">
+            <span class="review-name">{{ review.name|default:"Гость" }}</span>
+            {% if review.role %}<span class="review-role">{{ review.role }}</span>{% endif %}
+          </div>
+          <span class="review-date">{{ review.created_at|date:"j E Y" }}</span>
+        </div>
+
+        <div class="review-rating" aria-label="Оценка {{ review.rating }} из 5">
+          {% for star in "12345" %}
+          <span class="star {% if forloop.counter <= review.rating %}is-on{% endif %}" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 3.6l2.6 5.3 5.9.9-4.2 4.1 1 5.9-5.3-2.8-5.3 2.8 1-5.9L3.5 9.8l5.9-.9z"/></svg>
+          </span>
+          {% endfor %}
+        </div>
+
+        <p class="review-text">{{ review.text|linebreaksbr }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="review-empty">
+      <h2>Отзывов пока нет</h2>
+      <p>
+        Демо только что запустилось, и первое впечатление ещё не записано.
+        Если вы прошли сценарии — расскажите, что получилось, а что стоит поправить.
+      </p>
+      <a class="btn btn-primary" href="#leave">Написать первый отзыв</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-alt" id="leave">
+  <div class="container review-leave">
+    <div class="review-leave-copy">
+      <h2>Оставьте отзыв</h2>
+      <p class="section-lead">
+        Без регистрации и без почты. Достаточно имени (можно не указывать) и пары честных строк.
+      </p>
+      <ul class="check-list check-list-lg">
+        <li>Что было понятно с первого экрана, а что пришлось искать.</li>
+        <li>Какие сценарии прошли легко, где застряли.</li>
+        <li>Чего не хватило: данных, объяснений, темпа.</li>
+      </ul>
+      <p class="review-privacy">
+        Мы не сохраняем IP-адрес: только его хэш, чтобы один гость не засыпал страницу
+        сотней отзывов. Текст проходит проверку длины, ссылки ограничены двумя.
+      </p>
+    </div>
+
+    <form class="review-form" method="post" action="{% url 'reviews' %}#reviews" novalidate>
+      {% csrf_token %}
+
+      {% if error %}
+      <p class="auth-error" role="alert">{{ error }}</p>
+      {% endif %}
+
+      <div class="review-row">
+        <label class="field">
+          <span>Имя <span class="review-optional">необязательно</span></span>
+          <input
+            class="input"
+            type="text"
+            name="name"
+            maxlength="60"
+            value="{{ form.name }}"
+            placeholder="Как к вам обращаться"
+            autocomplete="name"
+          />
+        </label>
+
+        <label class="field">
+          <span>Кто вы <span class="review-optional">необязательно</span></span>
+          <input
+            class="input"
+            type="text"
+            name="role"
+            maxlength="80"
+            value="{{ form.role }}"
+            placeholder="Студент, преподаватель, гость"
+            list="review-roles"
+            autocomplete="organization-title"
+          />
+          <datalist id="review-roles">
+            <option value="Студент"></option>
+            <option value="Преподаватель"></option>
+            <option value="Партнёр"></option>
+            <option value="Гость"></option>
+          </datalist>
+        </label>
+      </div>
+
+      <fieldset class="rate-field">
+        <legend>Оценка</legend>
+        <div class="rate" data-rate>
+          {% for value in "54321" %}
+          <input
+            type="radio"
+            id="rating-{{ value }}"
+            name="rating"
+            value="{{ value }}"
+            required
+            {% if form.rating == value %}checked{% endif %}
+          />
+          <label for="rating-{{ value }}" aria-label="{{ value }} из 5">
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+              <path d="M12 3.6l2.6 5.3 5.9.9-4.2 4.1 1 5.9-5.3-2.8-5.3 2.8 1-5.9L3.5 9.8l5.9-.9z" />
+            </svg>
+          </label>
+          {% endfor %}
+        </div>
+        <p class="rate-hint" data-rate-hint>Нажмите на звезду — от 1 до 5</p>
+      </fieldset>
+
+      <label class="field">
+        <span>Отзыв</span>
+        <textarea
+          class="input review-textarea"
+          name="text"
+          rows="5"
+          minlength="{{ min_text }}"
+          maxlength="1200"
+          required
+          placeholder="Что запомнилось, что помогло, что стоит поправить"
+        >{{ form.text }}</textarea>
+        <span class="review-counter" data-review-counter>не меньше {{ min_text }} символов</span>
+      </label>
+
+      <div class="review-honeypot" aria-hidden="true">
+        <label>
+          Не заполняйте это поле
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="review-submit">
+        <button class="btn btn-primary" type="submit">Опубликовать отзыв</button>
+        <span class="review-note">Отзыв появится сразу. Модератор может скрыть спам.</span>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+  (function () {
+    var form = document.querySelector('.review-form');
+    if (!form) return;
+
+    var textarea = form.querySelector('textarea[name="text"]');
+    var counter = form.querySelector('[data-review-counter]');
+    var minLength = Number(textarea ? textarea.getAttribute('minlength') : 20) || 20;
+
+    if (textarea && counter) {
+      var updateCounter = function () {
+        var left = minLength - textarea.value.trim().length;
+        counter.textContent =
+          left > 0 ? 'осталось ' + left + ' символов' : 'можно отправлять';
+        counter.classList.toggle('is-ready', left <= 0);
+      };
+      textarea.addEventListener('input', updateCounter);
+      updateCounter();
+    }
+
+    var rate = form.querySelector('[data-rate]');
+    var hint = form.querySelector('[data-rate-hint]');
+    var words = { 1: 'Плохо', 2: 'Слабо', 3: 'Нормально', 4: 'Хорошо', 5: 'Отлично' };
+
+    if (rate && hint) {
+      var setHint = function (value) {
+        hint.textContent = value ? 'Ваша оценка: ' + words[value] : 'Нажмите на звезду — от 1 до 5';
+        rate.classList.toggle('has-value', Boolean(value));
+      };
+      rate.addEventListener('change', function (event) {
+        if (event.target.name === 'rating') setHint(event.target.value);
+      });
+      var checked = rate.querySelector('input:checked');
+      if (checked) setHint(checked.value);
+    }
+  })();
+</script>
+{% endblock %}

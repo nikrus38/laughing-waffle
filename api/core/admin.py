@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.utils import timezone
 
 from .models import (
+    Review,
     AssistantMessage,
     PersonalDataConsent,
     AssistantSettings,
@@ -253,3 +254,30 @@ class PersonalDataConsentAdmin(admin.ModelAdmin):
 
     def has_change_permission(self, request, obj=None) -> bool:
         return False
+
+
+@admin.register(Review)
+class ReviewAdmin(admin.ModelAdmin):
+    """?????? ??????: ??????????, ??????? ? ?????? ?????????."""
+
+    list_display = ("who", "rating", "short_text", "is_published", "created_at")
+    list_filter = ("is_published", "rating", "created_at")
+    search_fields = ("name", "role", "text")
+    readonly_fields = ("ip_hash", "created_at")
+    actions = ("publish", "hide")
+
+    @admin.display(description="?????")
+    def who(self, obj: Review) -> str:
+        return obj.name or "?????"
+
+    @admin.display(description="?????")
+    def short_text(self, obj: Review) -> str:
+        return obj.text[:80]
+
+    @admin.action(description="???????????? ?????????")
+    def publish(self, request, queryset):
+        queryset.update(is_published=True)
+
+    @admin.action(description="?????? ?????????")
+    def hide(self, request, queryset):
+        queryset.update(is_published=False)

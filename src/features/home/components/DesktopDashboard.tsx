@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
+import { ArrowTopRightOnSquareIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
 import { useStore } from '../../../shared/store/useStore';
-import { ACTION_ICONS, ACTION_NAMES } from '../../../shared/lib/fincoin';
+import { ACTION_ICONS, ACTION_NAMES, ACTION_TONES } from '../../../shared/lib/fincoin';
 import { getDevelopmentZone } from '../../../domain/twin';
 import { getValueName } from '../../../data/values';
 import { CompetencyId, FinCoinAction } from '../../../domain/types';
@@ -367,7 +367,16 @@ const DesktopDashboard: React.FC = () => {
               {topActions.map((row) => (
                 <li key={row.action}>
                   <div className="flex items-center gap-2 text-xs">
-                    <span aria-hidden="true">{ACTION_ICONS[row.action]}</span>
+                    <span
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md"
+                      style={{
+                        background: ACTION_TONES[row.action].bg,
+                        color: ACTION_TONES[row.action].fg,
+                      }}
+                      aria-hidden="true"
+                    >
+                      {React.createElement(ACTION_ICONS[row.action], { className: 'h-3.5 w-3.5' })}
+                    </span>
                     <span className="min-w-0 flex-1 truncate text-[color:var(--dash-text)]">
                       {ACTION_NAMES[row.action]}
                     </span>
@@ -619,10 +628,11 @@ const DesktopDashboard: React.FC = () => {
               className="rounded-lg border border-[color:var(--dash-border)] p-4 transition-colors hover:border-[color:var(--dash-accent)]"
             >
               <span
-                className="inline-block rounded-full px-2 py-0.5 text-[9px] font-medium"
+                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-medium"
                 style={{ background: 'var(--violet-soft)', color: 'var(--violet)' }}
               >
-                🛡 {step.tag}
+                <ShieldCheckIcon className="h-2.5 w-2.5" aria-hidden="true" />
+                {step.tag}
               </span>
               <p className="mt-2 text-sm font-medium text-[color:var(--dash-text)]">{step.title}</p>
               <p className="mt-1 text-[11px] text-[color:var(--dash-muted)]">{step.text}</p>

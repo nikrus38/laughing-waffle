@@ -1,4 +1,9 @@
 import React, { useState } from 'react';
+import {
+  ArrowPathIcon,
+  BuildingOffice2Icon,
+  CursorArrowRaysIcon,
+} from '@heroicons/react/24/outline';
 
 interface OnboardingProps {
   onComplete: () => void;
@@ -6,17 +11,17 @@ interface OnboardingProps {
 
 const STEPS = [
   {
-    icon: '🏛',
+    icon: BuildingOffice2Icon,
     title: 'Что это',
     text: 'ФинТвин — демо-модель Университета 4.0: ИИ, данные и цифровой двойник работают на развитие человека, а ценности — этический фильтр алгоритмов.',
   },
   {
-    icon: '🎮',
+    icon: CursorArrowRaysIcon,
     title: 'Как играть',
     text: 'Откликайтесь на задачи партнёров, проходите микромодули, получайте FinCoin за вклад. Свайп или кнопки — на ваш выбор.',
   },
   {
-    icon: '🔄',
+    icon: ArrowPathIcon,
     title: 'Сбросить демо',
     text: 'Экран «Сценарии» (кнопка на главной или адрес #/demo) возвращает всё в исходное состояние. Все данные — демонстрационные.',
   },
@@ -26,11 +31,16 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
   const [step, setStep] = useState(0);
   const current = STEPS[step]!;
   const isLast = step === STEPS.length - 1;
+  const StepIcon = current.icon;
 
   return (
     <div className="flex flex-col items-center py-6 text-center">
-      <span className="text-5xl" aria-hidden="true">
-        {current.icon}
+      <span
+        className="flex h-14 w-14 items-center justify-center rounded-2xl"
+        style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}
+        aria-hidden="true"
+      >
+        <StepIcon className="h-7 w-7" />
       </span>
       <h1 className="mt-4 text-xl font-bold text-[color:var(--ink)]">{current.title}</h1>
       <p className="mt-2 max-w-[320px] text-sm leading-relaxed text-[color:var(--ink-muted)]">
