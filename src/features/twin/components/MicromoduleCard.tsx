@@ -35,7 +35,7 @@ const MicromoduleCard: React.FC<MicromoduleCardProps> = ({ module, isCompleted, 
       ? { background: 'var(--mint-soft)', color: '#0b6b62' }
       : module.difficulty === 3
         ? { background: 'var(--gold-soft)', color: '#8a6209' }
-        : { background: '#fde8e6', color: 'var(--danger)' };
+        : { background: 'var(--tint-rose)', color: 'var(--danger)' };
 
   return (
     <article className="rounded-xl border border-slate-200 p-3">

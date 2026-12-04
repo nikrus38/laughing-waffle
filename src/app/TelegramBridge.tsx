@@ -55,7 +55,7 @@ const TelegramBridge: React.FC = () => {
 
     tg.ready?.();
     tg.expand?.();
-    tg.setHeaderColor?.('#ffffff');
+    tg.setHeaderColor?.(document.documentElement.dataset.theme === 'dark' ? '#0e1726' : '#ffffff');
     tg.setBackgroundColor?.('#f5f7fa');
 
     const startParam = tg.initDataUnsafe?.start_param;

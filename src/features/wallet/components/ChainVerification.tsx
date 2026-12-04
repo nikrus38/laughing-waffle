@@ -72,7 +72,7 @@ const ChainVerification: React.FC = () => {
           style={
             result.valid
               ? { background: 'var(--mint-soft)', color: '#0b6b62' }
-              : { background: '#fde8e6', color: 'var(--danger)' }
+              : { background: 'var(--tint-rose)', color: 'var(--danger)' }
           }
         >
           {result.valid

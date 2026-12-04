@@ -294,7 +294,7 @@ const DesktopDashboard: React.FC = () => {
                             minHeight: value === 0 ? '2px' : '4px',
                             background:
                               value === 0
-                                ? '#e9eef5'
+                                ? 'var(--bar-track)'
                                 : 'var(--dash-accent)',
                             opacity: value === 0 ? 1 : 0.85,
                           }}
@@ -332,7 +332,7 @@ const DesktopDashboard: React.FC = () => {
                   className="h-full"
                   style={{ width: `${levelProgress}%`, background: 'var(--dash-accent)' }}
                 />
-                <div className="h-full flex-1" style={{ background: '#f3e3b8' }} />
+                <div className="h-full flex-1" style={{ background: 'var(--bar-dim)' }} />
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[color:var(--dash-muted)]">
                 <span className="flex items-center gap-1.5">
@@ -473,10 +473,10 @@ const DesktopDashboard: React.FC = () => {
                   const levelIndex =
                     cell.count === 0 ? 0 : cell.count === 1 ? 1 : cell.count === 2 ? 2 : 3;
                   const colors = [
-                    '#eef2f7',
-                    '#c9e9ee',
-                    '#7fd3d9',
-                    '#0198af',
+                    'var(--heat-0)',
+                    'var(--heat-1)',
+                    'var(--heat-2)',
+                    'var(--heat-3)',
                   ];
                   return (
                     <span
@@ -493,7 +493,7 @@ const DesktopDashboard: React.FC = () => {
 
           <div className="mt-3 flex items-center gap-1 text-[9px] text-[color:var(--dash-muted)]">
             меньше
-            {['#eef2f7', '#c9e9ee', '#7fd3d9', '#0198af'].map(
+            {['var(--heat-0)', 'var(--heat-1)', 'var(--heat-2)', 'var(--heat-3)'].map(
               (color) => (
                 <span
                   key={color}

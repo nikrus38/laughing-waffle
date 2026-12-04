@@ -20,6 +20,7 @@ import {
   LinkIcon,
 } from '@heroicons/react/24/outline';
 import ProfileMenu from './ProfileMenu';
+import ThemeToggle from './ThemeToggle';
 import { useStore } from '../store/useStore';
 
 interface TabConfig {
@@ -250,6 +251,7 @@ const TopBar: React.FC = () => {
                   <span className="text-[10px] font-medium">FC</span>
                 </Link>
               )}
+              <ThemeToggle />
               <ApiBadge />
             </div>
           </div>
@@ -452,6 +454,7 @@ const TopBar: React.FC = () => {
               <ArrowTopRightOnSquareIcon className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
 
+            <ThemeToggle />
             <ApiBadge className="hidden sm:inline-flex" />
 
             <ProfileMenu

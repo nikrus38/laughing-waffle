@@ -33,8 +33,8 @@ const SOLUTION: Record<string, { label: string; to: string }> = {
 const SEVERITY_STYLE = [
   { background: '#eef2f8', color: '#5a6b82' },
   { background: '#e0f5f2', color: '#0b6b62' },
-  { background: '#fdf3dc', color: '#8a6209' },
-  { background: '#fde8e6', color: '#b42318' },
+  { background: 'var(--tint-gold)', color: 'var(--tint-gold-ink)' },
+  { background: 'var(--tint-rose)', color: 'var(--tint-rose-ink)' },
 ];
 
 interface Cell {

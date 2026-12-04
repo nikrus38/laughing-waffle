@@ -18,6 +18,20 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="ФинТвин" />
+    <script>
+      // Тема ставится до первой отрисовки: без вспышки светлого экрана.
+      (function () {
+        var dark = false;
+        try {
+          var saved = localStorage.getItem('fintwin-theme');
+          dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (error) {
+          dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>ФинТвин — Университет 4.0</title>
   </head>
   <body>
