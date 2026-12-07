@@ -1,30 +1,33 @@
 {% extends "web/base_dev.html" %}
 {% block title %}API ФинТвина — для разработчиков{% endblock %}
-{% block description %}Отдельный сайт API «ФинТвин»: справочник эндпоинтов, статус платформы, лимиты и быстрый старт.{% endblock %}
+{% block description %}Справочник API «ФинТвин», статус платформы и быстрый старт: JSON-контракт консоли, лимиты FinCoin и проверка реестра.{% endblock %}
 
 {% block page %}
 <section class="dev-hero">
   <div class="dev-container dev-hero-grid">
     <div class="dev-hero-copy">
-      <p class="dev-kicker">
-        <span class="dev-dot {% if status.overall == 'operational' %}is-ok{% else %}is-down{% endif %}" aria-hidden="true"></span>
-        {{ status.overallLabel }} · uptime {% if status.uptime.uptime %}{{ status.uptime.uptime|floatformat:2 }}%{% else %}—{% endif %}
-      </p>
-      <h1>API, которое можно потрогать</h1>
+      <h1>Один контракт вместо десяти запросов</h1>
       <p class="dev-lead">
-        Один JSON-контракт для консоли, сайта и проверок. Правила считает сервер:
-        матчинг, реестр FinCoin, лимиты и этический фильтр.
+        Консоль, сайт и проверки читают один JSON. Матчинг, лимиты FinCoin и цепочка
+        хешей считаются на сервере, поэтому демо нельзя пересчитать в свою пользу.
       </p>
+
       <div class="dev-actions">
         <a class="dev-btn dev-btn-primary" href="/developers/docs/">Открыть справочник</a>
-        <a class="dev-btn" href="/developers/status/">Статус платформы</a>
+        <a class="dev-btn" href="/developers/status/">Статус сервиса</a>
       </div>
+
+      <ul class="dev-facts">
+        <li><span class="tnum">{{ endpoint_count }}</span> {{ endpoint_word }}</li>
+        <li>cookie-сессии</li>
+        <li>CSRF на каждый POST</li>
+      </ul>
     </div>
 
     <div class="dev-terminal" aria-label="Пример запроса к API">
       <div class="dev-terminal-bar">
-        <span class="dev-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="dev-terminal-title">api — bash</span>
+        <span class="dev-terminal-title">bash</span>
+        <span class="dev-terminal-tag">HTTP</span>
       </div>
       <pre class="dev-terminal-body"><code><span class="dev-prompt">$</span> BASE=https://finunitwini.duckdns.org
 <span class="dev-prompt">$</span> curl -c cookies.txt $BASE/api/csrf/
@@ -45,93 +48,113 @@
   </div>
 </section>
 
-<section class="dev-band">
-  <div class="dev-container dev-stats">
-    <div class="dev-stat">
-      <span class="dev-stat-value">{{ endpoint_count }}</span>
-      <span class="dev-stat-label">эндпоинтов</span>
-    </div>
-    <div class="dev-stat">
-      <span class="dev-stat-value">{% if status.uptime.uptime %}{{ status.uptime.uptime|floatformat:2 }}%{% else %}—{% endif %}</span>
-      <span class="dev-stat-label">uptime за 30 дней</span>
-    </div>
-    <div class="dev-stat">
-      <span class="dev-stat-value">{% if status.uptime.avgLatencyMs %}{{ status.uptime.avgLatencyMs }} мс{% else %}—{% endif %}</span>
-      <span class="dev-stat-label">средний ответ API</span>
-    </div>
-    <div class="dev-stat">
-      <span class="dev-stat-value tnum">{{ status.uptime.checks }}</span>
-      <span class="dev-stat-label">проверок за 30 дней</span>
-    </div>
+<section class="dev-rail" aria-label="Состояние сервиса">
+  <div class="dev-container dev-rail-inner">
+    <p class="dev-rail-title">Сервис сейчас</p>
+
+    <ul class="dev-rail-list">
+      {% for component in status.components %}
+      <li>
+        <span class="dev-rail-name">{{ component.name }}</span>
+        <span class="dev-rail-state {% if not component.ok %}is-down{% endif %}">
+          {% if component.ok %}работает{% else %}сбой{% endif %}
+        </span>
+        <span class="dev-rail-note tnum">
+          {% if component.latencyMs %}{{ component.latencyMs }} мс{% else %}&lt;1 мс{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p class="dev-rail-summary tnum">
+      {% if status.uptime.uptime %}{{ status.uptime.uptime|floatformat:2 }}%{% else %}—{% endif %}
+      за 30 дней
+    </p>
   </div>
 </section>
 
 <section class="dev-section">
-  <div class="dev-container dev-split">
-    <div>
-      <h2>Три шага</h2>
+  <div class="dev-container dev-start">
+    <div class="dev-start-copy">
+      <h2>Быстрый старт</h2>
       <ol class="dev-steps">
-        <li><strong>Получите CSRF-cookie</strong> — без него POST не пройдёт.</li>
-        <li><strong>Войдите</strong> демо-студентом или партнёром — сессия в cookie.</li>
-        <li><strong>Забирайте данные</strong> одним <code>GET /api/bootstrap/</code>.</li>
+        <li>
+          <strong>Получите CSRF-cookie</strong>
+          <code class="dev-step-code">GET /api/csrf/</code>
+          <p>Без cookie любой POST вернёт 403.</p>
+        </li>
+        <li>
+          <strong>Войдите демо-студентом</strong>
+          <code class="dev-step-code">demo / fintwin2026</code>
+          <p>Сессия останется в cookie, пароль никуда не передаётся.</p>
+        </li>
+        <li>
+          <strong>Забирайте данные</strong>
+          <code class="dev-step-code">GET /api/bootstrap/</code>
+          <p>Всё, что нужно первому экрану консоли, одним ответом.</p>
+        </li>
       </ol>
       <p class="dev-note">
-        Полный справочник с примерами — в разделе API. Там же коды ошибок,
-        лимиты FinCoin и объекты ответа.
+        Дальше — действия: отклик на задачу, прохождение модуля, начисление FinCoin.
+        Каждое меняет состояние на сервере и возвращает обновлённый объект.
       </p>
     </div>
-    <div class="dev-terminal dev-terminal-small" aria-label="Быстрый старт">
+
+    <div class="dev-terminal dev-terminal-small" aria-label="Скрипт быстрого старта">
       <div class="dev-terminal-bar">
-        <span class="dev-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="dev-terminal-title">quickstart.sh</span>
+        <span class="dev-terminal-tag">copy</span>
       </div>
-      <pre class="dev-terminal-body"><code><span class="dev-comment"># 1. cookie и вход</span>
+      <pre class="dev-terminal-body"><code><span class="dev-comment"># cookie и вход</span>
 BASE=https://finunitwini.duckdns.org
 curl -c cookies.txt $BASE/api/csrf/
 curl -c cookies.txt -b cookies.txt $BASE/demo-login/
 
-<span class="dev-comment"># 2. всё для консоли</span>
+<span class="dev-comment"># всё для консоли</span>
 curl -b cookies.txt $BASE/api/bootstrap/</code></pre>
     </div>
   </div>
 </section>
 
-<section class="dev-section dev-section-alt">
+<section class="dev-section dev-section-index">
   <div class="dev-container">
     <div class="dev-section-head">
-      <h2>Эндпоинты</h2>
-      <a class="dev-more" href="/developers/docs/">Все {{ endpoint_count }} в справочнике</a>
+      <h2>Справочник</h2>
+      <a class="dev-more" href="/developers/docs/">Все {{ endpoint_count }} {{ endpoint_word }} с параметрами</a>
     </div>
 
-    <ul class="dev-endpoints">
-      {% for item in endpoints %}
-      <li>
-        <span class="dev-method dev-method-{{ item.method|lower }}">{{ item.method }}</span>
-        <code class="dev-path">{{ item.path }}</code>
-        <span class="dev-endpoint-title">{{ item.title }}</span>
-      </li>
+    <div class="dev-groups">
+      {% for group in groups %}
+      <section class="dev-group">
+        <h3>
+          {{ group.title }}
+          <span class="dev-group-count tnum">{{ group.count }}</span>
+        </h3>
+
+        <ul class="dev-group-list">
+          {% for item in group.items %}
+          <li>
+            <span class="dev-method dev-method-{{ item.method|lower }}">{{ item.method }}</span>
+            <code class="dev-path">{{ item.path }}</code>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
       {% endfor %}
-    </ul>
+    </div>
   </div>
 </section>
 
-<section class="dev-section">
-  <div class="dev-container dev-cards">
-    <a class="dev-card" href="/developers/docs/">
-      <span class="dev-card-label">Справочник</span>
-      <strong>Эндпоинты, параметры, ошибки</strong>
-      <span class="dev-card-meta">{{ endpoint_count }} методов · примеры запросов</span>
-    </a>
-    <a class="dev-card" href="/developers/status/">
-      <span class="dev-card-label">Статус</span>
-      <strong>Живые проверки и история</strong>
-      <span class="dev-card-meta">uptime 30 дней · инциденты</span>
-    </a>
-    <a class="dev-card" href="/developers/docs/#limits">
-      <span class="dev-card-label">Лимиты</span>
-      <strong>FinCoin и дневные правила</strong>
-      <span class="dev-card-meta">суммы · лимиты · основания</span>
-    </a>
+<section class="dev-section dev-section-next">
+  <div class="dev-container dev-next">
+    <p>
+      В справочнике — параметры, коды ошибок и лимиты FinCoin.
+      Статус показывает проверки и историю за 30 дней.
+    </p>
+    <div class="dev-next-links">
+      <a href="/developers/docs/">Справочник API</a>
+      <a href="/developers/status/">Статус платформы</a>
+    </div>
   </div>
 </section>
 {% endblock %}

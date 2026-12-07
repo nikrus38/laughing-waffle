@@ -126,13 +126,29 @@ def developers(request: HttpRequest) -> HttpResponse:
     from web import api_docs
 
     status = collect_status(record=False)
+    total = api_docs.endpoint_count()
+    if total % 10 == 1 and total % 100 != 11:
+        word = "эндпоинт"
+    elif 2 <= total % 10 <= 4 and not 12 <= total % 100 <= 14:
+        word = "эндпоинта"
+    else:
+        word = "эндпоинтов"
+    groups = [
+        {
+            **group,
+            "count": sum(1 for item in api_docs.ENDPOINTS if item["group"] == group["id"]),
+            "items": [item for item in api_docs.ENDPOINTS if item["group"] == group["id"]],
+        }
+        for group in api_docs.ENDPOINT_GROUPS
+    ]
     return render(
         request,
         "web/developers.html",
         {
             "status": status,
-            "endpoints": api_docs.ENDPOINTS[:6],
-            "endpoint_count": api_docs.endpoint_count(),
+            "groups": groups,
+            "endpoint_count": total,
+            "endpoint_word": word,
         },
     )
 

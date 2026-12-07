@@ -38,7 +38,7 @@ def test_developers_site_has_own_frame_and_terminal_hero(client):
     html = response.content.decode()
     assert 'class="dev-header"' in html
     assert "dev-terminal" in html
-    assert "API, которое можно потрогать" in html
+    assert "Один контракт вместо десяти запросов" in html
     assert "Никита Карамуллин" in html
 
 
