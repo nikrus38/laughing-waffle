@@ -44,7 +44,7 @@ const TaskPlan: React.FC<TaskPlanProps> = ({ task, match, user, onBackToStack })
     <div>
       <div
         className="rounded-2xl p-4"
-        style={{ background: 'var(--mint-soft)', color: '#0b6b62' }}
+        style={{ background: 'var(--mint-soft)', color: 'var(--mint-ink, #0b6b62)' }}
       >
         <p className="text-xs font-medium">Отклик отправлен · демо</p>
         <h1 className="mt-1 text-base font-bold">План первого месяца</h1>

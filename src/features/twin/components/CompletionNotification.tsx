@@ -36,7 +36,7 @@ const CompletionNotification: React.FC<CompletionNotificationProps> = ({
         {ok && amount ? (
           <div
             className="mt-4 flex items-center justify-center gap-2 rounded-xl p-3"
-            style={{ background: 'var(--gold-soft)', color: '#8a6209' }}
+            style={{ background: 'var(--gold-soft)', color: 'var(--gold-ink, #8a6209)' }}
           >
             <span className="tnum text-lg font-bold">+{amount} FinCoin</span>
             <span className="text-xs">за данные для обучения ИИ</span>

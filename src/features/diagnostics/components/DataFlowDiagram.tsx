@@ -139,7 +139,7 @@ const DataFlowDiagram: React.FC = () => {
                     style={
                       isActive
                         ? { background: 'var(--brand)', borderColor: 'var(--brand)', color: '#fff' }
-                        : { background: 'var(--brand-soft)', borderColor: 'transparent', color: 'var(--brand)' }
+                        : { background: 'var(--brand-soft)', borderColor: 'transparent', color: 'var(--brand-ink, var(--brand))' }
                     }
                   >
                     {node.id === 'twin' || node.id === 'match' || node.id === 'predict' ? (
@@ -175,7 +175,7 @@ const DataFlowDiagram: React.FC = () => {
             <li
               key={item}
               className="rounded px-1.5 py-0.5 text-[10px]"
-              style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}
+              style={{ background: 'var(--brand-soft)', color: 'var(--brand-ink, var(--brand))' }}
             >
               {item}
             </li>

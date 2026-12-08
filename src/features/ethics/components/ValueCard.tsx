@@ -47,7 +47,7 @@ const ValueCard: React.FC<ValueCardProps> = ({ value, rule = null }) => {
               <p className="mt-0.5 text-xs text-slate-500">{rule.without}</p>
             </div>
             <div className="rounded-xl p-2.5" style={{ background: 'var(--mint-soft)' }}>
-              <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: '#0b6b62' }}>
+              <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: 'var(--mint-ink, #0b6b62)' }}>
                 С этикой
               </p>
               <p className="mt-0.5 text-xs text-[color:var(--ink)]">{rule.with}</p>

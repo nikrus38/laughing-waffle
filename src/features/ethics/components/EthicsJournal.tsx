@@ -88,7 +88,7 @@ const EthicsJournal: React.FC = () => {
             )}
 
             <p className="mt-2 text-xs text-[color:var(--ink)]">
-              <span className="font-medium" style={{ color: '#0b6b62' }}>
+              <span className="font-medium" style={{ color: 'var(--mint-ink, #0b6b62)' }}>
                 Выбрано:{' '}
               </span>
               {chosenLabel}

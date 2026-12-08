@@ -38,7 +38,7 @@ const TransactionList: React.FC<TransactionListProps> = ({ entries }) => {
                 <span className="text-sm font-medium text-[color:var(--ink)]">
                   {ACTION_NAMES[action]}
                 </span>
-                <span className="tnum shrink-0 text-sm font-bold" style={{ color: '#0b6b62' }}>
+                <span className="tnum shrink-0 text-sm font-bold" style={{ color: 'var(--mint-ink, #0b6b62)' }}>
                   +{entry.amount} FC
                 </span>
               </div>

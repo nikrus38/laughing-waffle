@@ -99,7 +99,7 @@ const Trajectory: React.FC = () => {
                 {trajectory.id === 'V' && (
                   <span
                     className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                    style={{ background: 'var(--mint-soft)', color: '#0b6b62' }}
+                    style={{ background: 'var(--mint-soft)', color: 'var(--mint-ink, #0b6b62)' }}
                   >
                     выбор команды
                   </span>
@@ -197,10 +197,10 @@ const Trajectory: React.FC = () => {
         className="mt-5 rounded-2xl p-4"
         style={{ background: 'var(--brand-soft)' }}
       >
-        <h2 className="text-base font-semibold" style={{ color: 'var(--brand)' }}>
+        <h2 className="text-base font-semibold" style={{ color: 'var(--brand-ink, var(--brand))' }}>
           Почему В
         </h2>
-        <ul className="mt-2 space-y-1.5 text-sm" style={{ color: '#173a5e' }}>
+        <ul className="mt-2 space-y-1.5 text-sm" style={{ color: 'var(--brand-ink, #173a5e)' }}>
           <li>• Бесшовность опыта — измеримая метрика, а не лозунг.</li>
           <li>• Сквозная задача партнёра связывает курсы, практику и наставничество.</li>
           <li>• Цифровой двойник делает развитие студента видимым и управляемым.</li>

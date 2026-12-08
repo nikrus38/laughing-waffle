@@ -82,7 +82,7 @@ const AwardButton: React.FC = () => {
         }}
         aria-expanded={open}
         className="min-h-[48px] w-full rounded-xl text-sm font-semibold text-white"
-        style={{ background: 'var(--mint-strong)' }}
+        style={{ background: 'var(--mint-btn, var(--mint-strong))' }}
       >
         {open ? 'Скрыть действия' : 'Начислить (демо)'}
       </button>
@@ -102,7 +102,7 @@ const AwardButton: React.FC = () => {
                 </span>
                 <span className="mt-0.5 block text-[11px] text-slate-500">{option.description}</span>
               </span>
-              <span className="tnum shrink-0 text-xs font-bold" style={{ color: '#8a6209' }}>
+              <span className="tnum shrink-0 text-xs font-bold" style={{ color: 'var(--gold-ink, #8a6209)' }}>
                 +{COIN_AMOUNTS[option.action]} FC
               </span>
             </button>
@@ -117,7 +117,7 @@ const AwardButton: React.FC = () => {
           <p className="mt-1 text-xs text-slate-500">
             Проверка: основание уникально, дневной лимит не превышен, авторство зафиксировано.
           </p>
-          <p className="tnum mt-2 text-sm font-bold" style={{ color: '#8a6209' }}>
+          <p className="tnum mt-2 text-sm font-bold" style={{ color: 'var(--gold-ink, #8a6209)' }}>
             +{COIN_AMOUNTS[pending.action]} FinCoin
           </p>
 
@@ -149,7 +149,7 @@ const AwardButton: React.FC = () => {
           className="mt-3 rounded-xl p-3 text-xs"
           style={
             result.ok
-              ? { background: 'var(--mint-soft)', color: '#0b6b62' }
+              ? { background: 'var(--mint-soft)', color: 'var(--mint-ink, #0b6b62)' }
               : { background: '#fde8e6', color: 'var(--danger)' }
           }
         >

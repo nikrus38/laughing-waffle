@@ -318,7 +318,7 @@ const PartnerHome: React.FC = () => {
                         className="h-1.5 rounded-full"
                         style={{
                           width: `${Math.round((item.count / demandMax) * 100)}%`,
-                          background: 'var(--mint)',
+                          background: 'var(--mint-btn, var(--mint))',
                         }}
                       />
                     </div>

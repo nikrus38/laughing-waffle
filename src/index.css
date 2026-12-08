@@ -33,6 +33,9 @@
   --bar-dim: #f3e3b8;
   --tint-gold: #fdf3dc;
   --tint-gold-ink: #8a6209;
+  --gold-ink: #8a6209;
+  --mint-ink: #0b6b62;
+  --mint-btn: #0198af;
   --tint-rose: #fde8e6;
   --tint-rose-ink: #b42318;
 }
@@ -396,6 +399,9 @@ html body :focus-visible {
   --bar-dim: #3a2f18;
   --tint-gold: #2b2413;
   --tint-gold-ink: #e8c675;
+  --gold-ink: #e8c675;
+  --mint-ink: #7fd8d3;
+  --mint-btn: #017a8c;
   --tint-rose: #2a1f22;
   --tint-rose-ink: #f0a49e;
 }
@@ -473,7 +479,15 @@ html body :focus-visible {
 }
 
 [data-theme='dark'] .text-slate-400 {
-  color: #8592a6;
+  color: #98a6ba;
+}
+
+[data-theme='dark'] .text-\[color\:var\(--danger\)\] {
+  color: #f08c85;
+}
+
+[data-theme='dark'] .hover\:bg-red-50:hover {
+  background-color: rgba(221, 75, 66, 0.14);
 }
 
 [data-theme='dark'] .text-\[\#8a6209\] {

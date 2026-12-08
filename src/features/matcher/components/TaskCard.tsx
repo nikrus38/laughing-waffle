@@ -26,7 +26,7 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, match, onOpen }) => {
         {match.isStretch && (
           <span
             className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold"
-            style={{ background: 'var(--gold-soft)', color: '#8a6209' }}
+            style={{ background: 'var(--gold-soft)', color: 'var(--gold-ink, #8a6209)' }}
           >
             на вырост
           </span>
@@ -48,7 +48,7 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, match, onOpen }) => {
           <span
             key={id}
             className="rounded px-1.5 py-0.5 text-[10px]"
-            style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}
+            style={{ background: 'var(--brand-soft)', color: 'var(--brand-ink, var(--brand))' }}
           >
             {COMPETENCY_NAMES[id] ?? id}: {level}
           </span>

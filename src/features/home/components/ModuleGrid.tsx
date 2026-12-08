@@ -52,7 +52,7 @@ const ModuleGrid: React.FC = () => {
         >
           <span
             className="flex h-8 w-8 items-center justify-center rounded-lg"
-            style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}
+            style={{ background: 'var(--brand-soft)', color: 'var(--brand-ink, var(--brand))' }}
           >
             <Icon className="h-4.5 w-4.5" style={{ width: 18, height: 18 }} aria-hidden="true" />
           </span>

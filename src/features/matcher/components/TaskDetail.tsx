@@ -35,7 +35,7 @@ const TaskDetail: React.FC<TaskDetailProps> = ({ task, match, onBack, onApply })
           <h1 className="text-base font-bold text-[color:var(--ink)]">{task.title}</h1>
           <span
             className="tnum shrink-0 rounded-full px-2 py-1 text-xs font-semibold"
-            style={{ background: 'var(--mint-soft)', color: '#0b6b62' }}
+            style={{ background: 'var(--mint-soft)', color: 'var(--mint-ink, #0b6b62)' }}
           >
             {match.score}%
           </span>
@@ -50,7 +50,7 @@ const TaskDetail: React.FC<TaskDetailProps> = ({ task, match, onBack, onApply })
             <span
               key={id}
               className="rounded px-2 py-1 text-[11px]"
-              style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}
+              style={{ background: 'var(--brand-soft)', color: 'var(--brand-ink, var(--brand))' }}
             >
               {COMPETENCY_NAMES[id] ?? id}: {level}
             </span>
@@ -58,7 +58,7 @@ const TaskDetail: React.FC<TaskDetailProps> = ({ task, match, onBack, onApply })
         </div>
 
         {match.isStretch && (
-          <div className="mt-3 rounded-xl p-3 text-xs" style={{ background: 'var(--gold-soft)', color: '#8a6209' }}>
+          <div className="mt-3 rounded-xl p-3 text-xs" style={{ background: 'var(--gold-soft)', color: 'var(--gold-ink, #8a6209)' }}>
             Задача на вырост: разрыв по одной из компетенций больше 25 пунктов. Это нормальный
             вызов, а не ошибка подбора.
           </div>
@@ -77,7 +77,7 @@ const TaskDetail: React.FC<TaskDetailProps> = ({ task, match, onBack, onApply })
               <div className="mt-1 h-1.5 w-full rounded-full bg-slate-100">
                 <div
                   className="h-1.5 rounded-full"
-                  style={{ width: `${factor.value * 100}%`, background: 'var(--mint)' }}
+                  style={{ width: `${factor.value * 100}%`, background: 'var(--mint-btn, var(--mint))' }}
                 />
               </div>
             </li>

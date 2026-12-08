@@ -32,10 +32,10 @@ const MicromoduleCard: React.FC<MicromoduleCardProps> = ({ module, isCompleted, 
 
   const difficultyStyle =
     module.difficulty <= 2
-      ? { background: 'var(--mint-soft)', color: '#0b6b62' }
+      ? { background: 'var(--mint-soft)', color: 'var(--mint-ink, #0b6b62)' }
       : module.difficulty === 3
-        ? { background: 'var(--gold-soft)', color: '#8a6209' }
-        : { background: 'var(--tint-rose)', color: 'var(--danger)' };
+        ? { background: 'var(--gold-soft)', color: 'var(--gold-ink, #8a6209)' }
+        : { background: 'var(--tint-rose)', color: 'var(--tint-rose-ink, var(--danger))' };
 
   return (
     <article className="rounded-xl border border-slate-200 p-3">
@@ -59,7 +59,7 @@ const MicromoduleCard: React.FC<MicromoduleCardProps> = ({ module, isCompleted, 
           <span
             key={gain.name}
             className="rounded px-1.5 py-0.5 text-[10px]"
-            style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}
+            style={{ background: 'var(--brand-soft)', color: 'var(--brand-ink, var(--brand))' }}
           >
             +{gain.gain} {gain.name}
           </span>

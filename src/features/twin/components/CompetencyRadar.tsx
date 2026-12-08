@@ -118,7 +118,7 @@ const CompetencyRadar: React.FC<CompetencyRadarProps> = ({ user }) => {
 
       <div className="mt-2 flex justify-center gap-5 text-[11px] text-slate-600">
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full" style={{ background: 'var(--mint)' }} />
+          <span className="h-2.5 w-2.5 rounded-full" style={{ background: 'var(--mint-btn, var(--mint))' }} />
           Сейчас
         </span>
         <span className="flex items-center gap-1.5">

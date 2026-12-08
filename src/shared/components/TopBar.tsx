@@ -243,7 +243,7 @@ const TopBar: React.FC = () => {
                 <Link
                   to="/wallet"
                   className="tnum flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold"
-                  style={{ background: 'var(--gold-soft)', color: '#8a6209' }}
+                  style={{ background: 'var(--gold-soft)', color: 'var(--gold-ink, #8a6209)' }}
                   aria-label={`Баланс ${balance} FinCoin`}
                 >
                   <CoinMark />
@@ -387,7 +387,7 @@ const TopBar: React.FC = () => {
                       {isPinned && (
                         <CheckIcon
                           className="h-3.5 w-3.5 shrink-0"
-                          style={{ color: 'var(--brand)' }}
+                          style={{ color: 'var(--brand-ink, var(--brand))' }}
                           aria-hidden="true"
                         />
                       )}
@@ -437,7 +437,7 @@ const TopBar: React.FC = () => {
               <Link
                 to="/wallet"
                 className="tnum flex min-h-[30px] items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold"
-                style={{ background: 'var(--gold-soft)', color: '#8a6209' }}
+                style={{ background: 'var(--gold-soft)', color: 'var(--gold-ink, #8a6209)' }}
               >
                 <CoinMark />
                 {balance}

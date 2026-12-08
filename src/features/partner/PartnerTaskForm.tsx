@@ -471,7 +471,7 @@ const PartnerTaskForm: React.FC = () => {
               <h2 className="text-sm font-semibold leading-snug text-[color:var(--ink)]">
                 {draft.title.trim() || 'Название задачи'}
               </h2>
-              <span className="tnum shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: 'var(--gold-soft)', color: '#8a6209' }}>
+              <span className="tnum shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: 'var(--gold-soft)', color: 'var(--gold-ink, #8a6209)' }}>
                 {draft.difficulty}/5
               </span>
             </div>

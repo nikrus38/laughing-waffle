@@ -71,8 +71,8 @@ const ChainVerification: React.FC = () => {
           className="mt-3 rounded-xl p-3 text-xs"
           style={
             result.valid
-              ? { background: 'var(--mint-soft)', color: '#0b6b62' }
-              : { background: 'var(--tint-rose)', color: 'var(--danger)' }
+              ? { background: 'var(--mint-soft)', color: 'var(--mint-ink, #0b6b62)' }
+              : { background: 'var(--tint-rose)', color: 'var(--tint-rose-ink, var(--danger))' }
           }
         >
           {result.valid

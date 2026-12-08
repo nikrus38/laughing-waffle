@@ -218,7 +218,7 @@ const Decomposer: React.FC = () => {
               >
                 <span
                   className="absolute left-3 top-5 h-2 w-2 rounded-full"
-                  style={{ background: 'var(--mint)' }}
+                  style={{ background: 'var(--mint-btn, var(--mint))' }}
                   aria-hidden="true"
                 />
                 <div className="flex items-start justify-between gap-3">
@@ -230,7 +230,7 @@ const Decomposer: React.FC = () => {
                   </div>
                   <span
                     className="tnum shrink-0 rounded-full px-2 py-1 text-xs font-semibold"
-                    style={{ background: 'var(--gold-soft)', color: '#8a6209' }}
+                    style={{ background: 'var(--gold-soft)', color: 'var(--gold-ink, #8a6209)' }}
                   >
                     +{item.coins} FC
                   </span>
@@ -242,7 +242,7 @@ const Decomposer: React.FC = () => {
 
           <div
             className="mt-3 flex items-center justify-between rounded-2xl p-4 text-sm font-semibold"
-            style={{ background: 'var(--mint-soft)', color: '#0b6b62' }}
+            style={{ background: 'var(--mint-soft)', color: 'var(--mint-ink, #0b6b62)' }}
           >
             <span>Итого FinCoin за сквозную задачу</span>
             <span className="tnum">{totalCoins} FC</span>

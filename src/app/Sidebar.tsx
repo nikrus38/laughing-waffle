@@ -223,7 +223,7 @@ const Sidebar: React.FC = () => {
               >
                 <span className="mt-0.5 flex h-4 w-4 items-center justify-center">
                   {userRole === item.key && (
-                    <CheckIcon className="h-4 w-4" style={{ color: 'var(--brand)' }} aria-hidden="true" />
+                    <CheckIcon className="h-4 w-4" style={{ color: 'var(--brand-ink, var(--brand))' }} aria-hidden="true" />
                   )}
                 </span>
                 <span>
@@ -338,7 +338,7 @@ const Sidebar: React.FC = () => {
                 className="h-1.5 rounded-full"
                 style={{
                   width: `${progress}%`,
-                  background: 'var(--mint)',
+                  background: 'var(--mint-btn, var(--mint))',
                   transition: 'width 200ms var(--ease)',
                 }}
               />

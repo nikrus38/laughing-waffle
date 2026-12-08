@@ -32,7 +32,7 @@ const SOLUTION: Record<string, { label: string; to: string }> = {
 
 const SEVERITY_STYLE = [
   { background: '#eef2f8', color: '#5a6b82' },
-  { background: '#e0f5f2', color: '#0b6b62' },
+  { background: '#e0f5f2', color: 'var(--mint-ink, #0b6b62)' },
   { background: 'var(--tint-gold)', color: 'var(--tint-gold-ink)' },
   { background: 'var(--tint-rose)', color: 'var(--tint-rose-ink)' },
 ];
@@ -67,18 +67,18 @@ const BarrierHeatmap: React.FC = () => {
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         <div className="rounded-xl p-3" style={{ background: 'var(--brand-soft)' }}>
-          <p className="tnum text-2xl font-bold" style={{ color: 'var(--brand)' }}>
+          <p className="tnum text-2xl font-bold" style={{ color: 'var(--brand-ink, var(--brand))' }}>
             34,7%
           </p>
-          <p className="mt-0.5 text-[11px] leading-snug" style={{ color: '#173a5e' }}>
+          <p className="mt-0.5 text-[11px] leading-snug" style={{ color: 'var(--brand-ink, #173a5e)' }}>
             кооперация с вузами
           </p>
         </div>
         <div className="rounded-xl p-3" style={{ background: 'var(--mint-soft)' }}>
-          <p className="tnum text-2xl font-bold" style={{ color: '#0b6b62' }}>
+          <p className="tnum text-2xl font-bold" style={{ color: 'var(--mint-ink, #0b6b62)' }}>
             55%
           </p>
-          <p className="mt-0.5 text-[11px] leading-snug" style={{ color: '#0b6b62' }}>
+          <p className="mt-0.5 text-[11px] leading-snug" style={{ color: 'var(--mint-ink, #0b6b62)' }}>
             кооперация с поставщиками
           </p>
         </div>

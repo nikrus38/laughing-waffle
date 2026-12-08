@@ -61,7 +61,7 @@ const TemptationSimulator: React.FC = () => {
       </div>
 
       <div className="mt-3 rounded-xl p-3" style={{ background: 'var(--mint-soft)' }}>
-        <p className="text-xs font-semibold" style={{ color: '#0b6b62' }}>
+        <p className="text-xs font-semibold" style={{ color: 'var(--mint-ink, #0b6b62)' }}>
           Рекомендация системы: {recommendation.title}
         </p>
         <p className="mt-1 text-xs text-[color:var(--ink)]">{recommendation.text}</p>
